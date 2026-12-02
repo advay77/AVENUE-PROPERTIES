@@ -1,20 +1,7 @@
 import { alertsConfigured, deliverAlert, deviceLabel, enquiryText, setAlertOverrides, visitText } from "@/lib/alerts";
 import { readSettings } from "@/lib/data";
+import { rateLimit } from "@/lib/store";
 import { recordLead, recordVisit } from "@/lib/tracking";
-
-const hits = new Map<string, number[]>();
-
-function limited(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) || []).filter((at) => now - at < 10 * 60 * 1000);
-  if (recent.length >= 12) {
-    hits.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  hits.set(ip, recent);
-  return false;
-}
 
 function decodeHeader(value: string | null) {
   if (!value) return "";
@@ -27,19 +14,45 @@ function decodeHeader(value: string | null) {
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
+/** Only accept calls from this website's own pages (blocks other sites posting spam through visitors' browsers). */
+function sameOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  try {
+    return new URL(origin).host === (request.headers.get("x-forwarded-host") || request.headers.get("host"));
+  } catch {
+    return false;
+  }
+}
+
+const deny = (status: number) => Response.json({ ok: false, delivered: false }, { status });
+
 export async function POST(request: Request) {
-  const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
-  if (limited(ip)) return Response.json({ ok: false, delivered: false }, { status: 429 });
+  if (!sameOrigin(request)) return deny(403);
+  if (!(request.headers.get("content-type") || "").includes("application/json")) return deny(415);
+  const raw = await request.text();
+  if (raw.length > 8000) return deny(413);
 
   let body: Record<string, unknown>;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    body = JSON.parse(raw) as Record<string, unknown>;
   } catch {
-    return Response.json({ ok: false, delivered: false }, { status: 400 });
+    return deny(400);
   }
 
   const kind = body.kind === "visit" || body.kind === "enquiry" ? body.kind : "";
-  if (!kind) return Response.json({ ok: false, delivered: false }, { status: 400 });
+  if (!kind) return deny(400);
+
+  const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
+  // Visits: 30 per 10 min per IP. Enquiries: 5 per 10 min per IP and 60 per hour site-wide.
+  const allowed =
+    kind === "visit"
+      ? await rateLimit("visit:" + ip, 30, 600)
+      : (await rateLimit("enq:" + ip, 5, 600)) && (await rateLimit("enq:all", 60, 3600));
+  if (!allowed) return deny(429);
+
+  // Spam trap filled in: pretend success, save nothing.
+  if (kind === "enquiry" && typeof body.hp === "string" && body.hp.trim()) return Response.json({ ok: true, delivered: false });
 
   const path = str(body.path, 200) || "/";
   const settings = await readSettings();
@@ -71,7 +84,7 @@ export async function POST(request: Request) {
     const lead = {
       name,
       phone,
-      email: str(body.email, 80),
+      email: /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(str(body.email, 80)) ? str(body.email, 80) : "",
       intent: str(body.intent, 80),
       budget: str(body.budget, 80),
       area: str(body.area, 120),

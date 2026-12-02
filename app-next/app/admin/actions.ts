@@ -9,7 +9,8 @@ import { formatINR, requireAdmin, slugify } from "@/lib/admin";
 import { DEFAULT_SETTINGS, readListings, readSettings, readTestimonials, SITE_TAG, type SiteSettings } from "@/lib/data";
 import { GOOGLE_TAG } from "@/lib/google";
 import { KIND_LABEL, properties as demoProperties, type Property, type Testimonial } from "@/lib/site";
-import { del, getJSON, hdel, hgetallJSON, hset, setJSON } from "@/lib/store";
+import { UserError } from "@/lib/errors";
+import { del, getJSON, hdel, hgetallJSON, hset, rateLimit, setJSON } from "@/lib/store";
 import { LEAD_STATUSES, type Lead, type LeadStatus } from "@/lib/tracking";
 
 const text = (fd: FormData, k: string, max = 300) => String(fd.get(k) ?? "").trim().slice(0, max);
@@ -32,30 +33,29 @@ async function guarded(path: string, fn: () => Promise<void>) {
   try {
     await fn();
   } catch (e) {
-    back(path, (e as Error).message || "Something went wrong", "err");
+    // Only show messages we wrote; never leak internal/database error details.
+    back(path, e instanceof UserError ? e.message : "Could not save right now. Please try again in a minute.", "err");
   }
 }
 
 // ---------------- Login ----------------
-const attempts = new Map<string, number[]>();
-
 export async function login(_: unknown, fd: FormData) {
   const problem = adminSetupProblem();
   if (problem) return { error: problem };
   const ip = ((await headers()).get("x-forwarded-for") || "local").split(",")[0].trim();
-  const now = Date.now();
-  const recent = (attempts.get(ip) || []).filter((t) => now - t < 15 * 60 * 1000);
-  if (recent.length >= 6) return { error: "Too many attempts. Try again in 15 minutes." };
-  if (!(await credentialsMatch(String(fd.get("email") || ""), String(fd.get("password") || "")))) {
-    attempts.set(ip, [...recent, now]);
-    await new Promise((r) => setTimeout(r, 600));
+  // 5 tries per IP per 15 min, and 20 per hour in total (stops slow, spread-out guessing).
+  const allowed = (await rateLimit("login:ip:" + ip, 5, 15 * 60)) && (await rateLimit("login:all", 20, 60 * 60));
+  if (!allowed) return { error: "Too many attempts. Try again in 15 minutes." };
+  const email = String(fd.get("email") || "").slice(0, 200);
+  const password = String(fd.get("password") || "").slice(0, 200);
+  if (!(await credentialsMatch(email, password))) {
+    await new Promise((r) => setTimeout(r, 700));
     return { error: "Wrong email or password." };
   }
-  attempts.delete(ip);
   (await cookies()).set(SESSION_COOKIE, await createSession(), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "strict",
     path: "/",
     maxAge: SESSION_DAYS * 86400,
   });
@@ -76,7 +76,7 @@ export async function updateLead(fd: FormData) {
   await guarded(ret, async () => {
     const all = await hgetallJSON<Lead>("leads");
     const lead = all.find((l) => l.id === id);
-    if (!lead) throw new Error("Lead not found");
+    if (!lead) throw new UserError("Lead not found");
     if (LEAD_STATUSES.some(([s]) => s === status)) lead.status = status;
     lead.notes = text(fd, "notes", 2000);
     await hset("leads", id, lead);
@@ -95,7 +95,7 @@ export async function deleteLead(fd: FormData) {
 export async function importSampleListings() {
   await requireAdmin();
   await guarded("/admin/listings", async () => {
-    if (await readListings()) throw new Error("Listings already exist.");
+    if (await readListings()) throw new UserError("Listings already exist.");
     await setJSON("listings", demoProperties.map((p) => ({ ...p, demo: false })));
   });
   refreshSite();
@@ -105,7 +105,7 @@ export async function importSampleListings() {
 export async function startEmptyListings() {
   await requireAdmin();
   await guarded("/admin/listings", async () => {
-    if (await readListings()) throw new Error("Listings already exist.");
+    if (await readListings()) throw new UserError("Listings already exist.");
     await setJSON("listings", []);
   });
   refreshSite();
@@ -115,7 +115,7 @@ export async function startEmptyListings() {
 function buildListing(fd: FormData, existing: Property | undefined, taken: Set<string>): Property {
   const title = text(fd, "title", 120);
   const locality = text(fd, "locality", 60);
-  if (!title || !locality) throw new Error("Title and sector/locality are required.");
+  if (!title || !locality) throw new UserError("Title and sector/locality are required.");
   const purpose = text(fd, "purpose") === "rent" ? "rent" : "buy";
   const segment = text(fd, "segment") === "commercial" ? "commercial" : "residential";
   const kind = KIND_LABEL[text(fd, "kind")] ? text(fd, "kind") : "apartment";
@@ -178,9 +178,9 @@ export async function saveListing(fd: FormData) {
   await guarded(formPath, async () => {
     const list = (await readListings()) || [];
     const existing = editId ? list.find((p) => p.id === editId) : undefined;
-    if (editId && !existing) throw new Error("Listing not found.");
+    if (editId && !existing) throw new UserError("Listing not found.");
     const item = buildListing(fd, existing, new Set(list.map((p) => p.id)));
-    if (!item.images.length) throw new Error("Add at least one photo.");
+    if (!item.images.length) throw new UserError("Add at least one photo.");
     const next = existing ? list.map((p) => (p.id === existing.id ? item : p)) : [item, ...list];
     await setJSON("listings", next);
     savedId = item.id;
@@ -226,10 +226,10 @@ export async function saveContent(fd: FormData) {
   await guarded("/admin/content", async () => {
     const phoneDisplay = text(fd, "phoneDisplay", 30);
     const digits = phoneDisplay.replace(/\D/g, "");
-    if (digits.length < 10) throw new Error("Enter a valid phone number with country code, e.g. +91 70119 66691.");
+    if (digits.length < 10) throw new UserError("Enter a valid phone number with country code, e.g. +91 70119 66691.");
     const wa = text(fd, "whatsapp", 30).replace(/\D/g, "") || digits;
     const email = text(fd, "email", 80);
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("That email address does not look right.");
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new UserError("That email address does not look right.");
     await saveSettings({
       phoneDisplay,
       phoneDial: "+" + digits,
@@ -262,8 +262,8 @@ export async function saveAlerts(fd: FormData) {
     const phone = text(fd, "callmebotPhone", 20).replace(/\D/g, "");
     const key = text(fd, "callmebotKey", 40);
     const current = await readSettings();
-    if (phone && phone.length < 11) throw new Error("Enter the WhatsApp number with country code, e.g. 917011966691.");
-    if (phone && !key && phone !== current.callmebotPhone) throw new Error("Enter the CallMeBot API key for this new number.");
+    if (phone && phone.length < 11) throw new UserError("Enter the WhatsApp number with country code, e.g. 917011966691.");
+    if (phone && !key && phone !== current.callmebotPhone) throw new UserError("Enter the CallMeBot API key for this new number.");
     await saveSettings({
       visitAlerts: fd.get("visitAlerts") === "on",
       enquiryAlerts: fd.get("enquiryAlerts") === "on",
@@ -304,7 +304,7 @@ export async function saveTestimonial(fd: FormData) {
   await guarded("/admin/testimonials", async () => {
     const quote = text(fd, "quote", 800);
     const name = text(fd, "name", 60);
-    if (!quote || !name) throw new Error("Name and testimonial text are required.");
+    if (!quote || !name) throw new UserError("Name and testimonial text are required.");
     const item: Testimonial = { id: text(fd, "id", 40) || Date.now().toString(36), quote, name, role: text(fd, "role", 80), avatar: "" };
     const avatar = text(fd, "avatar", 400);
     if (/^https:\/\//.test(avatar)) item.avatar = avatar;

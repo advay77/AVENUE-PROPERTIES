@@ -1,6 +1,7 @@
 import "server-only";
 import { promises as fs } from "fs";
 import path from "path";
+import { UserError } from "./errors";
 
 /**
  * Tiny key-value store used by the admin panel.
@@ -65,7 +66,7 @@ function withFile<T>(fn: (d: FileData) => T | Promise<T>, write: boolean): Promi
 }
 
 function unavailable(): never {
-  throw new Error("The database is not connected yet. Connect Upstash Redis in Vercel → Storage.");
+  throw new UserError("The database is not connected yet. Connect Upstash Redis in Vercel → Storage.");
 }
 
 // ---------- Public API ----------
@@ -184,4 +185,30 @@ export async function listJSON<T>(key: string, max: number): Promise<T[]> {
   } catch {
     return [];
   }
+}
+
+/**
+ * Fixed-window rate limit shared by all server instances (Upstash), with an
+ * in-memory fallback when no database is connected. Returns true when allowed.
+ */
+const memHits = new Map<string, { n: number; until: number }>();
+export async function rateLimit(key: string, limit: number, windowSeconds: number): Promise<boolean> {
+  const k = "rl:" + key;
+  if (storeStatus() === "redis") {
+    try {
+      const [n] = (await redis([["INCR", k], ["EXPIRE", k, windowSeconds, "NX"]])) as number[];
+      return Number(n) <= limit;
+    } catch {
+      /* fall back to memory if the database hiccups */
+    }
+  }
+  const now = Date.now();
+  const cur = memHits.get(k);
+  if (!cur || cur.until < now) {
+    memHits.set(k, { n: 1, until: now + windowSeconds * 1000 });
+    if (memHits.size > 5000) memHits.clear();
+    return true;
+  }
+  cur.n += 1;
+  return cur.n <= limit;
 }

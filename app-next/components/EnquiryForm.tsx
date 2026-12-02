@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { IconArrow, IconCheck, IconWa } from "./icons";
-import { saveEnquiry, toast } from "./toast";
+import { toast } from "./toast";
 import { telLink, waLink } from "@/lib/site";
 import { useBusiness } from "./BusinessContext";
 
@@ -76,6 +76,8 @@ export function EnquiryForm({
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    // Spam trap: real visitors never see or fill this hidden field.
+    const trap = (e.currentTarget as HTMLFormElement).elements.namedItem("company_site") as HTMLInputElement | null;
     const digits = fields.phone.replace(/\D/g, "");
     const nameBad = fields.name.trim().length < 2;
     const phoneBad = !(digits.length === 10 || (digits.length === 12 && digits.startsWith("91")));
@@ -96,8 +98,8 @@ export function EnquiryForm({
       area: fields.area.trim(),
       message: fields.message.trim(),
       ...(extra || {}),
+      hp: trap?.value || "",
     };
-    saveEnquiry(payload);
     let delivered = false;
     try {
       const res = await fetch("/api/alerts", {
@@ -131,6 +133,7 @@ export function EnquiryForm({
       {heading ? <h2>{heading}</h2> : null}
       {lede ? <p>{lede}</p> : null}
       <form className="form-grid" id={`${idPrefix}Form`} noValidate onSubmit={onSubmit}>
+        <input type="text" name="company_site" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
         <div className={`f${wide ? " span-2" : ""}${bad.name ? " is-bad" : ""}`}>
           <label htmlFor={ids.name}>
             {idPrefix === "l" ? "Your name" : idPrefix === "d" ? "Your name" : "Full name"} <span className="req">*</span>

@@ -493,7 +493,7 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(agent),
+          __html: JSON.stringify(agent).replace(/</g, "\\u003c"),
         }}
       />
     </>

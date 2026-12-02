@@ -31,16 +31,3 @@ export function toast(msg: string, kind?: "ok" | "warn", ms = 4200) {
     window.setTimeout(() => t.remove(), 320);
   }, ms);
 }
-
-const LOG_KEY = "av_alert_log";
-
-export function saveEnquiry(payload: Record<string, string>) {
-  try {
-    const raw = localStorage.getItem(LOG_KEY);
-    const log = raw ? (JSON.parse(raw) as unknown[]) : [];
-    log.unshift({ kind: "enquiry", at: new Date().toISOString(), ...payload });
-    localStorage.setItem(LOG_KEY, JSON.stringify(log.slice(0, 50)));
-  } catch {
-    /* private windows can throw */
-  }
-}
