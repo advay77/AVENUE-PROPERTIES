@@ -723,6 +723,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .gr-who strong{font-family:var(--display);font-size:14.5px;font-weight:700}
 .gr-who span{font-size:12.5px;color:var(--muted)}
 .gr-card p{font-size:14.5px;color:var(--ink-soft);line-height:1.65}
+.gr-card--link{cursor:pointer;transition:transform .2s,box-shadow .2s}.gr-card--link:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
 .gr-card .gr-stars svg{width:15px;height:15px}
 .gr-more{border:0;background:transparent;color:var(--red);font-family:var(--display);font-weight:700;font-size:13.5px;cursor:pointer;padding:0;text-align:left}
 .gr-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}

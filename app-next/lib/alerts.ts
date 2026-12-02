@@ -13,9 +13,19 @@ function clip(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
+function callMeBotConfigured() {
+  return Boolean(process.env.CALLMEBOT_PHONE && process.env.CALLMEBOT_APIKEY);
+}
+
+function whatsappCloudConfigured() {
+  return Boolean(process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID && process.env.WHATSAPP_TO);
+}
+
 export function alertsConfigured() {
   return Boolean(
-    (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) ||
+    callMeBotConfigured() ||
+      whatsappCloudConfigured() ||
+      (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) ||
       process.env.DISCORD_WEBHOOK_URL ||
       process.env.WEB3FORMS_ACCESS_KEY
   );
@@ -29,13 +39,28 @@ function istNow() {
   }).format(new Date());
 }
 
-export function visitText(path: string, referrer: string) {
+export type VisitInfo = { path: string; referrer: string; city?: string; region?: string; country?: string; device?: string };
+
+export function visitText(v: VisitInfo) {
+  const place = [v.city, v.region, v.country].filter(Boolean).join(", ");
   return [
-    "Avenue Properties — visitor",
-    "Page: " + (path || "/"),
-    "From: " + (referrer || "direct"),
+    "Avenue Properties — someone is on your website",
+    "Page: " + (v.path || "/"),
+    place ? "Location (approx.): " + place : "",
+    v.device ? "Device: " + v.device : "",
+    "Came from: " + (v.referrer || "direct / typed the address"),
     "Time: " + istNow() + " IST",
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** Rough, privacy-friendly device label from the user-agent string. */
+export function deviceLabel(ua: string) {
+  if (!ua) return "";
+  const os = /iPhone|iPad/.test(ua) ? "iPhone/iPad" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "";
+  const kind = /Mobi|iPhone|Android.+Mobile/.test(ua) ? "mobile" : "desktop";
+  return os ? `${os} (${kind})` : kind;
 }
 
 export function enquiryText(body: EnquiryBody) {
@@ -65,8 +90,51 @@ async function postJson(url: string, payload: unknown) {
   return res.ok;
 }
 
+async function sendCallMeBot(text: string) {
+  const url =
+    "https://api.callmebot.com/whatsapp.php?phone=" +
+    encodeURIComponent(process.env.CALLMEBOT_PHONE || "") +
+    "&apikey=" +
+    encodeURIComponent(process.env.CALLMEBOT_APIKEY || "") +
+    "&text=" +
+    encodeURIComponent(text.slice(0, 1500));
+  const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  return res.ok;
+}
+
+/**
+ * WhatsApp Cloud API (Meta). Business-initiated messages must use an approved template,
+ * so WHATSAPP_TEMPLATE is used when set (one body parameter = the alert text).
+ * Without a template only a plain text message is attempted, which Meta delivers only
+ * if the owner's number has messaged the business number in the last 24 hours.
+ */
+async function sendWhatsAppCloud(text: string) {
+  const template = process.env.WHATSAPP_TEMPLATE;
+  const body = template
+    ? {
+        messaging_product: "whatsapp",
+        to: process.env.WHATSAPP_TO,
+        type: "template",
+        template: {
+          name: template,
+          language: { code: process.env.WHATSAPP_TEMPLATE_LANG || "en" },
+          components: [{ type: "body", parameters: [{ type: "text", text: text.replace(/\n+/g, " · ").slice(0, 1000) }] }],
+        },
+      }
+    : { messaging_product: "whatsapp", to: process.env.WHATSAPP_TO, type: "text", text: { body: text.slice(0, 4000) } };
+  const res = await fetch(`https://graph.facebook.com/v21.0/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + process.env.WHATSAPP_TOKEN },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10000),
+  });
+  return res.ok;
+}
+
 export async function deliverAlert(text: string) {
   const jobs: Promise<boolean>[] = [];
+  if (callMeBotConfigured()) jobs.push(sendCallMeBot(text));
+  if (whatsappCloudConfigured()) jobs.push(sendWhatsAppCloud(text));
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chat = process.env.TELEGRAM_CHAT_ID;
   if (token && chat) {

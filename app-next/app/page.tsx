@@ -8,6 +8,9 @@ import { SearchConsole } from "@/components/SearchConsole";
 import { getGooglePlace } from "@/lib/google";
 import { business, categories, legacyHref, localities, mapsLink, sampleGoogleReviews, telLink, waLink } from "@/lib/site";
 
+// Re-render the home page (and re-fetch Google reviews) at most every 20 minutes.
+export const revalidate = 1200;
+
 export const metadata: Metadata = {
   title: { absolute: "Avenue Properties — Resale, Rentals & NRI Property Services in Sector 75, Noida" },
   description:

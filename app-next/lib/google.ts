@@ -1,3 +1,6 @@
+/** How often live Google rating and reviews are re-fetched (20 minutes). */
+export const GOOGLE_REFRESH_SECONDS = 1200;
+
 export const googleBusiness = {
   placeId: "ChIJPfYgfWLvDDkRm3G5lTZ_rQM",
   cid: "265007825501647259",
@@ -117,7 +120,7 @@ async function fromPlacesApi(key: string): Promise<GooglePlaceView | null> {
       "X-Goog-FieldMask": "rating,userRatingCount,reviews",
     },
     signal: AbortSignal.timeout(8000),
-    next: { revalidate: 3600 },
+    next: { revalidate: GOOGLE_REFRESH_SECONDS },
   });
   if (!res.ok) return null;
   const data = (await res.json()) as { rating?: number; userRatingCount?: number; reviews?: PlacesReview[] };
@@ -144,7 +147,7 @@ async function fromPublicListing(): Promise<GooglePlaceView | null> {
   const page = await fetch("https://www.google.com/maps?cid=" + googleBusiness.cid + "&hl=en", {
     headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "en" },
     signal: AbortSignal.timeout(8000),
-    next: { revalidate: 3600 },
+    next: { revalidate: GOOGLE_REFRESH_SECONDS },
   });
   if (!page.ok) return null;
   const html = await page.text();
@@ -153,7 +156,7 @@ async function fromPublicListing(): Promise<GooglePlaceView | null> {
   const preview = await fetch("https://www.google.com" + found[0].replace(/&amp;/g, "&"), {
     headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "en" },
     signal: AbortSignal.timeout(8000),
-    next: { revalidate: 3600 },
+    next: { revalidate: GOOGLE_REFRESH_SECONDS },
   });
   if (!preview.ok) return null;
   const parsed = parsePublicPlace(await preview.text());

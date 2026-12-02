@@ -39,10 +39,10 @@ export function Reviews({ place }: { place: GooglePlaceView }) {
           <span>Google reviews</span>
         </div>
         <div className="gr-score">
-          <b>{avg.toFixed(1)}</b>
+          <b>{place.live ? avg.toFixed(1) : "—"}</b>
           <span className="out">/ 5</span>
         </div>
-        <Stars rating={avg} />
+        {place.live ? <Stars rating={avg} /> : null}
         <p className="gr-total">
           {totalLabel}
           {" · "}
@@ -65,7 +65,7 @@ export function Reviews({ place }: { place: GooglePlaceView }) {
         )}
         <p className={place.live ? "gr-status is-live" : "gr-status"}>
           {place.live
-            ? `Google sends five reviews to the site and refreshes that set about every hour. The full list${place.total != null ? ` of ${place.total.toLocaleString("en-IN")}` : ""} stays on Google.`
+            ? `Google sends five reviews to the site and they refresh every 20 minutes. The full list${place.total != null ? ` of ${place.total.toLocaleString("en-IN")}` : ""} stays on Google.`
             : "Could not reach Google just now. The button below still opens the official review box."}
         </p>
         <div className="gr-actions">
@@ -88,7 +88,15 @@ export function Reviews({ place }: { place: GooglePlaceView }) {
             const shown = open[i] || !longText ? review.text : `${review.text.slice(0, 240).trim()}…`;
             const initial = review.author.trim().charAt(0).toUpperCase() || "G";
             return (
-              <article className="gr-card" key={review.text.slice(0, 24) + i}>
+              <article
+                className={place.live ? "gr-card gr-card--link" : "gr-card"}
+                key={review.text.slice(0, 24) + i}
+                onClick={(e) => {
+                  if (!place.live || (e.target as HTMLElement).closest("button,a")) return;
+                  window.open(place.profileUrl, "_blank", "noopener");
+                }}
+                title={place.live ? "Open this review on Google" : undefined}
+              >
                 <div className="gr-card-top">
                   {review.photo ? (
                     <img className="gr-avatar" src={review.photo} alt="" />

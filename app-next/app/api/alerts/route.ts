@@ -1,4 +1,4 @@
-import { alertsConfigured, deliverAlert, enquiryText, visitText } from "@/lib/alerts";
+import { alertsConfigured, deliverAlert, deviceLabel, enquiryText, visitText } from "@/lib/alerts";
 
 const hits = new Map<string, number[]>();
 
@@ -12,6 +12,15 @@ function limited(ip: string) {
   recent.push(now);
   hits.set(ip, recent);
   return false;
+}
+
+function decodeHeader(value: string | null) {
+  if (!value) return "";
+  try {
+    return decodeURIComponent(value).slice(0, 60);
+  } catch {
+    return value.slice(0, 60);
+  }
 }
 
 export async function POST(request: Request) {
@@ -33,7 +42,15 @@ export async function POST(request: Request) {
   const path = typeof body.path === "string" ? body.path.slice(0, 200) : "/";
   const text =
     kind === "visit"
-      ? visitText(path, typeof body.referrer === "string" ? body.referrer.slice(0, 300) : "")
+      ? visitText({
+          path,
+          referrer: typeof body.referrer === "string" ? body.referrer.slice(0, 300) : "",
+          // Vercel adds these headers on every request; they are city-level, not exact.
+          city: decodeHeader(request.headers.get("x-vercel-ip-city")),
+          region: decodeHeader(request.headers.get("x-vercel-ip-country-region")),
+          country: decodeHeader(request.headers.get("x-vercel-ip-country")),
+          device: deviceLabel(request.headers.get("user-agent") || ""),
+        })
       : enquiryText({
           name: typeof body.name === "string" ? body.name : "",
           phone: typeof body.phone === "string" ? body.phone : "",
