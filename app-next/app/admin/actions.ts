@@ -4,7 +4,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { alertsConfigured, deliverAlert, setAlertOverrides } from "@/lib/alerts";
-import { adminConfigured, createSession, passwordMatches, SESSION_COOKIE, SESSION_DAYS } from "@/lib/auth";
+import { adminSetupProblem, createSession, credentialsMatch, SESSION_COOKIE, SESSION_DAYS } from "@/lib/auth";
 import { formatINR, requireAdmin, slugify } from "@/lib/admin";
 import { DEFAULT_SETTINGS, readListings, readSettings, readTestimonials, SITE_TAG, type SiteSettings } from "@/lib/data";
 import { GOOGLE_TAG } from "@/lib/google";
@@ -40,15 +40,16 @@ async function guarded(path: string, fn: () => Promise<void>) {
 const attempts = new Map<string, number[]>();
 
 export async function login(_: unknown, fd: FormData) {
-  if (!adminConfigured()) return { error: "Admin password is not set. Add ADMIN_PASSWORD (8+ characters) in Vercel → Settings → Environment Variables, then redeploy." };
+  const problem = adminSetupProblem();
+  if (problem) return { error: problem };
   const ip = ((await headers()).get("x-forwarded-for") || "local").split(",")[0].trim();
   const now = Date.now();
   const recent = (attempts.get(ip) || []).filter((t) => now - t < 15 * 60 * 1000);
   if (recent.length >= 6) return { error: "Too many attempts. Try again in 15 minutes." };
-  if (!(await passwordMatches(String(fd.get("password") || "")))) {
+  if (!(await credentialsMatch(String(fd.get("email") || ""), String(fd.get("password") || "")))) {
     attempts.set(ip, [...recent, now]);
     await new Promise((r) => setTimeout(r, 600));
-    return { error: "Wrong password." };
+    return { error: "Wrong email or password." };
   }
   attempts.delete(ip);
   (await cookies()).set(SESSION_COOKIE, await createSession(), {
