@@ -120,7 +120,7 @@ export default async function PropertyPage({ params }: { params: Promise<Params>
                   <BrandLogo />
                   <span>
                     <strong>{business.name}</strong>
-                    <span>{business.locality} · open all days, 10 AM – 8 PM</span>
+                    <span>{business.locality} · open all days, {business.hoursShort}</span>
                   </span>
                 </div>
                 <h2>Arrange a site visit</h2>

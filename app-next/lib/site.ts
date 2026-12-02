@@ -12,7 +12,11 @@ export const business = {
   phoneDisplay: "+91 70119 66691",
   phoneDial: "+917011966691",
   whatsapp: "917011966691",
-  hours: "10:00 AM – 8:00 PM, Monday to Sunday",
+  hours: "10:00 AM – 7:30 PM IST, Monday to Sunday",
+  hoursShort: "10 AM – 7:30 PM",
+  nriHoursNote: "Flexible video call slots available for NRI clients",
+  // Fill in to show an email address on the site, e.g. "info@avenuepropertiesnoida.com".
+  email: "",
   mapsQuery: "Aims Golf Avenue 1, Sector 75, Noida, Uttar Pradesh 201301",
 };
 

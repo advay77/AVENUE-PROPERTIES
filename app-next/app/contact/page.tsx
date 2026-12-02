@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EnquiryForm } from "@/components/EnquiryForm";
-import { IconClock, IconPhone, IconPin, IconWa } from "@/components/icons";
+import { IconClock, IconMail, IconPhone, IconPin, IconWa } from "@/components/icons";
 import { googleBusiness } from "@/lib/google";
 import { business, mapsLink, telLink, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Contact Avenue Properties — Sector 75, Noida" },
   description:
-    "Visit Avenue Properties at Shop No. 27, Aims Golf Avenue 1, Sector 75, Noida. Call +91 70119 66691, open 10 AM to 8 PM every day. Send an enquiry or list your property.",
+    "Visit Avenue Properties at Shop No. 27, Aims Golf Avenue 1, Sector 75, Noida, or connect remotely from anywhere in the world. Call or WhatsApp +91 70119 66691, open 10 AM to 7:30 PM IST every day.",
 };
 
-const INTENTS = ["Buy a property", "Rent a property", "Sell my property", "Rent out my property", "Lease commercial space", "Discuss interior services"];
+const INTENTS = ["Buy a property", "Rent a property", "Sell my property", "Rent out my property", "Manage my property (NRI)", "Lease commercial space", "Discuss interior services"];
 const BUDGETS = ["Not decided yet", "Under ₹50 Lakh", "₹50 Lakh – ₹1 Crore", "₹1 Cr – ₹2 Cr", "₹2 Cr – ₹4 Cr", "Above ₹4 Cr", "Rental — monthly"];
 const LIST_INTENTS = ["Sell this property", "Rent it out", "Lease it (commercial)", "Just get a valuation"];
 
@@ -25,8 +25,8 @@ export default function ContactPage() {
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link><span className="sep">/</span><span aria-current="page">Contact</span>
           </nav>
-          <h1>Talk to Avenue Properties</h1>
-          <p className="ph-lede">Walk into the office in Sector 75, call, or send the details on WhatsApp. We are open every day of the week from 10 AM to 8 PM.</p>
+          <h1>Looking to Rent, Sell, or Manage Your Property in Noida?</h1>
+          <p className="ph-lede">Visit our Sector 75 office or connect with us remotely from anywhere in the world. Open Monday – Sunday, {business.hoursShort} IST — with flexible video call slots for NRI clients.</p>
           <div className="ph-actions">
             <a className="btn btn--primary" href={telLink()}>Call {business.phoneDisplay}</a>
             <a className="btn btn--outline-light" href={waLink()} target="_blank" rel="noopener">Chat on WhatsApp</a>
@@ -69,11 +69,17 @@ export default function ContactPage() {
                 </div>
                 <div className="info-row">
                   <span className="info-ico"><IconPhone size={18} /></span>
-                  <div><div className="k">Phone & WhatsApp</div><div className="v"><a href={telLink()}>{business.phoneDisplay}</a></div></div>
+                  <div><div className="k">Phone / International WhatsApp</div><div className="v"><a href={telLink()}>{business.phoneDisplay}</a></div></div>
                 </div>
+                {business.email ? (
+                  <div className="info-row">
+                    <span className="info-ico"><IconMail size={18} /></span>
+                    <div><div className="k">Email</div><div className="v"><a href={`mailto:${business.email}`}>{business.email}</a></div></div>
+                  </div>
+                ) : null}
                 <div className="info-row">
                   <span className="info-ico"><IconClock size={18} /></span>
-                  <div><div className="k">Working hours</div><div className="v">{business.hours}<br /><small>Open all seven days, including public holidays unless noted.</small></div></div>
+                  <div><div className="k">Consultation hours</div><div className="v">{business.hours}<br /><small>{business.nriHoursNote}.</small></div></div>
                 </div>
               </div>
               <div className="contact-actions">

@@ -183,8 +183,8 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                 </span>
               </Link>
               <p>
-                Real estate consultancy in Noida, Uttar Pradesh. Residential and commercial property buying, selling,
-                renting and leasing, with valuation, documentation coordination and interior services.
+                Your trusted real estate partner in Sector 75, Central Noida. Verified resale homes, seamless rentals,
+                commercial leasing and end-to-end NRI property management — for local and global clients.
               </p>
               <div className="socials">
                 <a href={waLink()} target="_blank" rel="noopener" aria-label="Avenue Properties on WhatsApp">
