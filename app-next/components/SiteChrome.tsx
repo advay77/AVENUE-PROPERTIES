@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { BrandLogo } from "./BrandLogo";
 import { IconChevron, IconClock, IconPhone, IconPin, IconWa } from "./icons";
 import { VisitorAlert } from "./VisitorAlert";
-import { business, mapsLink, telLink, waLink } from "@/lib/site";
+import { mapsLink, telLink, waLink } from "@/lib/site";
+import { useBusiness } from "./BusinessContext";
 
 const NAV = [
   { href: "/", label: "Home", drawer: "Home" },
@@ -24,6 +25,7 @@ function current(pathname: string, href: string) {
 
 export function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const b = useBusiness();
   const [open, setOpen] = useState(false);
   const [stuck, setStuck] = useState(false);
   const year = new Date().getFullYear();
@@ -88,14 +90,14 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           <div className="utility-left">
             <a href={mapsLink()} target="_blank" rel="noopener">
               <IconPin size={13} />
-              {business.utilityAddress}
+              {b.utilityAddress}
             </a>
-            <span>{business.hours}</span>
+            <span>{b.hours}</span>
           </div>
           <div className="utility-right">
-            <a href={telLink()}>
+            <a href={telLink(b)}>
               <IconPhone size={13} />
-              <span>{business.phoneDisplay}</span>
+              <span>{b.phoneDisplay}</span>
             </a>
           </div>
         </div>
@@ -120,7 +122,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             </div>
 
             <div className="nav-cta">
-              <a className="btn btn--ghost" href={telLink()}>
+              <a className="btn btn--ghost" href={telLink(b)}>
                 <IconPhone />
                 Call
               </a>
@@ -155,15 +157,15 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               <Link className="btn btn--primary btn--block" href="/contact#list">
                 List Your Property
               </Link>
-              <a className="btn btn--ghost btn--block" href={telLink()}>
-                Call <span>{business.phoneDisplay}</span>
+              <a className="btn btn--ghost btn--block" href={telLink(b)}>
+                Call <span>{b.phoneDisplay}</span>
               </a>
             </div>
             <p className="drawer-meta">
-              {business.addressLine1},<br />
-              {business.addressLine2}
+              {b.addressLine1},<br />
+              {b.addressLine2}
               <br />
-              <span>{business.hours}</span>
+              <span>{b.hours}</span>
             </p>
           </div>
         </div>
@@ -187,7 +189,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                 commercial leasing and end-to-end NRI property management — for local and global clients.
               </p>
               <div className="socials">
-                <a href={waLink()} target="_blank" rel="noopener" aria-label="Avenue Properties on WhatsApp">
+                <a href={waLink(undefined, b)} target="_blank" rel="noopener" aria-label="Avenue Properties on WhatsApp">
                   <IconWa size={17} />
                 </a>
               </div>
@@ -223,17 +225,17 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                 <li>
                   <IconPin size={15} />
                   <span>
-                    {business.addressLine1},<br />
-                    {business.addressLine2}
+                    {b.addressLine1},<br />
+                    {b.addressLine2}
                   </span>
                 </li>
                 <li>
                   <IconPhone size={15} />
-                  <a href={telLink()}>{business.phoneDisplay}</a>
+                  <a href={telLink(b)}>{b.phoneDisplay}</a>
                 </li>
                 <li>
                   <IconClock size={15} />
-                  <span>{business.hours}</span>
+                  <span>{b.hours}</span>
                 </li>
               </ul>
             </div>
@@ -241,7 +243,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
 
           <div className="foot-bottom">
             <span>
-              © {year} {business.name}. All rights reserved.
+              © {year} {b.name}. All rights reserved.
             </span>
             <nav className="foot-legal" aria-label="Legal">
               <Link href="/contact">Privacy Policy</Link>
@@ -254,10 +256,10 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       </footer>
 
       <div className="fab-stack">
-        <a className="fab fab--call" href={telLink()} aria-label="Call Avenue Properties">
+        <a className="fab fab--call" href={telLink(b)} aria-label="Call Avenue Properties">
           <IconPhone size={22} />
         </a>
-        <a className="fab fab--wa" href={waLink()} target="_blank" rel="noopener" aria-label="Chat with Avenue Properties on WhatsApp">
+        <a className="fab fab--wa" href={waLink(undefined, b)} target="_blank" rel="noopener" aria-label="Chat with Avenue Properties on WhatsApp">
           <IconWa size={26} />
         </a>
       </div>

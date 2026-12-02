@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ListingBoard } from "@/components/ListingBoard";
+import { getBusiness, getProperties } from "@/lib/data";
 import { waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default async function CommercialPage({
   searchParams: Promise<{ kind?: string; locality?: string; price?: string }>;
 }) {
   const sp = await searchParams;
+  const [{ list, demo }, b] = await Promise.all([getProperties(), getBusiness()]);
   return (
     <>
       <section className="page-hero">
@@ -31,13 +33,13 @@ export default async function CommercialPage({
           </p>
           <div className="ph-actions">
             <Link className="btn btn--primary" href="/contact">Discuss a requirement</Link>
-            <a className="btn btn--outline-light" href={waLink("Hi Avenue Properties, I am looking for commercial space in Noida.")} target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a className="btn btn--outline-light" href={waLink("Hi Avenue Properties, I am looking for commercial space in Noida.", b)} target="_blank" rel="noopener">Ask on WhatsApp</a>
           </div>
         </div>
       </section>
       <section className="section section--white">
         <div className="shell">
-          <ListingBoard purpose="" segment="commercial" initialKind={sp.kind || ""} initialLocality={sp.locality || ""} initialPrice={sp.price || ""} sortPriceLabel="Price" footLabel="Looking for something specific?" />
+          <ListingBoard purpose="" segment="commercial" initialKind={sp.kind || ""} initialLocality={sp.locality || ""} initialPrice={sp.price || ""} properties={list} demo={demo} sortPriceLabel="Price" footLabel="Looking for something specific?" />
         </div>
       </section>
       <section className="section section--tint">

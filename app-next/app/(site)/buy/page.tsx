@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ListingBoard } from "@/components/ListingBoard";
+import { getBusiness, getProperties } from "@/lib/data";
 import { telLink, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default async function BuyPage({
   searchParams: Promise<{ kind?: string; locality?: string; price?: string }>;
 }) {
   const sp = await searchParams;
+  const [{ list, demo }, b] = await Promise.all([getProperties(), getBusiness()]);
   return (
     <>
       <section className="page-hero">
@@ -31,13 +33,13 @@ export default async function BuyPage({
           </p>
           <div className="ph-actions">
             <Link className="btn btn--primary" href="/contact">Send your requirement</Link>
-            <a className="btn btn--outline-light" href={waLink("Hi Avenue Properties, I am looking to buy a property in Noida.")} target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a className="btn btn--outline-light" href={waLink("Hi Avenue Properties, I am looking to buy a property in Noida.", b)} target="_blank" rel="noopener">Ask on WhatsApp</a>
           </div>
         </div>
       </section>
       <section className="section section--white">
         <div className="shell">
-          <ListingBoard purpose="buy" segment="residential" initialKind={sp.kind || ""} initialLocality={sp.locality || ""} initialPrice={sp.price || ""} sortPriceLabel="Price" footLabel="Can’t find it? Tell us" />
+          <ListingBoard purpose="buy" segment="residential" initialKind={sp.kind || ""} initialLocality={sp.locality || ""} initialPrice={sp.price || ""} properties={list} demo={demo} sortPriceLabel="Price" footLabel="Can’t find it? Tell us" />
         </div>
       </section>
       <section className="sell section section--sm">
@@ -49,7 +51,7 @@ export default async function BuyPage({
             <p>Most buyers lose weeks on listings that were sold a month ago. Send us the requirement once and we will come back with what is genuinely available in your sector and budget this week.</p>
             <div className="sell-actions">
               <Link className="btn btn--light btn--lg" href="/contact">Send your requirement</Link>
-              <a className="btn btn--outline-light btn--lg" href={telLink()}>Call the office</a>
+              <a className="btn btn--outline-light btn--lg" href={telLink(b)}>Call the office</a>
             </div>
           </div>
           <ol className="sell-steps reveal">

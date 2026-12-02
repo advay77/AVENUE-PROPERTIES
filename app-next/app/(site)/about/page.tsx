@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { IconCheck, IconClose, IconPin } from "@/components/icons";
 import { Quotes } from "@/components/Quotes";
-import { business, telLink } from "@/lib/site";
+import { telLink } from "@/lib/site";
+import { getBusiness, getTestimonials } from "@/lib/data";
 
 const GLOBE = (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
     "Avenue Properties is a real estate consulting firm in Sector 75, Noida focused on residential resale, corporate and family rentals, and dedicated NRI property services.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [business, quotes] = await Promise.all([getBusiness(), getTestimonials()]);
   return (
     <>
       <section className="page-hero">
@@ -39,7 +41,7 @@ export default function AboutPage() {
           <p className="ph-lede">A specialized real estate consulting firm in the heart of Sector 75, Noida — focused on residential resale, corporate and family rentals, and dedicated NRI property services.</p>
           <div className="ph-actions">
             <Link className="btn btn--primary" href="/contact">Talk to us</Link>
-            <a className="btn btn--outline-light" href={telLink()}>Call the office</a>
+            <a className="btn btn--outline-light" href={telLink(business)}>Call the office</a>
           </div>
         </div>
       </section>
@@ -96,11 +98,15 @@ export default function AboutPage() {
       <section className="section section--white">
         <div className="shell">
           <div className="sec-head reveal">
-            <span className="eyebrow">Sample testimonials</span>
-            <h2>What clients would say here</h2>
-            <p>Placeholder reviews, shown to demonstrate the layout. They will be replaced with real, attributed client testimonials once those are collected. Live Google reviews appear on the home page.</p>
+            <span className="eyebrow">{quotes.demo ? "Sample testimonials" : "Testimonials"}</span>
+            <h2>{quotes.demo ? "What clients would say here" : "What our clients say"}</h2>
+            <p>
+              {quotes.demo
+                ? "Placeholder reviews, shown to demonstrate the layout. They will be replaced with real, attributed client testimonials once those are collected. Live Google reviews appear on the home page."
+                : "In their own words — from buyers, landlords, tenants and NRI owners we have worked with. Live Google reviews appear on the home page."}
+            </p>
           </div>
-          <Quotes />
+          <Quotes testimonials={quotes.list} />
         </div>
       </section>
 

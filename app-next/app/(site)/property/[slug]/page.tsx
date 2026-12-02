@@ -5,16 +5,21 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { BrandLogo } from "@/components/BrandLogo";
 import { IconCheck, IconInfo, IconPin, IconWa } from "@/components/icons";
 import { PropertyCard } from "@/components/PropertyCard";
-import { business, demoMode, KIND_LABEL, properties, telLink, waLink, type Property } from "@/lib/site";
+import { KIND_LABEL, telLink, waLink, type Property } from "@/lib/site";
+import { getBusiness, getProperties } from "@/lib/data";
 
 type Params = { slug: string };
 
-export function generateStaticParams() {
-  return properties.map((p) => ({ slug: p.id }));
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const { list } = await getProperties();
+  return list.map((p) => ({ slug: p.id }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
+  const [{ list: properties }, business] = await Promise.all([getProperties(), getBusiness()]);
   const p = properties.find((x) => x.id === slug);
   if (!p) return { title: { absolute: "Property details — Avenue Properties" } };
   return {
@@ -25,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function PropertyPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
+  const [{ list: properties }, business] = await Promise.all([getProperties(), getBusiness()]);
   const p = properties.find((x) => x.id === slug);
   if (!p) notFound();
   const similar = properties.filter((x) => x.id !== p.id && x.segment === p.segment && x.purpose === p.purpose).slice(0, 3);
@@ -107,7 +113,7 @@ export default async function PropertyPage({ params }: { params: Promise<Params>
                   ))}
                 </ul>
               </div>
-              {p.demo && demoMode ? (
+              {p.demo ? (
                 <p className="note" style={{ marginTop: 22 }}>
                   <IconInfo />
                   <span><strong>Sample listing.</strong> This is demo content used to show the detail page layout. It is not live inventory and nothing here is a verified offer.</span>
@@ -126,10 +132,10 @@ export default async function PropertyPage({ params }: { params: Promise<Params>
                 <h2>Arrange a site visit</h2>
                 <VisitForm property={p} />
                 <div style={{ display: "grid", gap: 9 }}>
-                  <a className="btn btn--wa btn--block" href={waLink(msg)} target="_blank" rel="noopener">
+                  <a className="btn btn--wa btn--block" href={waLink(msg, business)} target="_blank" rel="noopener">
                     <IconWa /> Ask on WhatsApp
                   </a>
-                  <a className="btn btn--ghost btn--block" href={telLink()}>Call {business.phoneDisplay}</a>
+                  <a className="btn btn--ghost btn--block" href={telLink(business)}>Call {business.phoneDisplay}</a>
                 </div>
               </div>
             </aside>

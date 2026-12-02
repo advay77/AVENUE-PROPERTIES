@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ListingBoard } from "@/components/ListingBoard";
+import { getBusiness, getProperties } from "@/lib/data";
 import { telLink, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default async function RentPage({
   searchParams: Promise<{ kind?: string; locality?: string; price?: string }>;
 }) {
   const sp = await searchParams;
+  const [{ list, demo }, b] = await Promise.all([getProperties(), getBusiness()]);
   return (
     <>
       <section className="page-hero">
@@ -31,13 +33,13 @@ export default async function RentPage({
           </p>
           <div className="ph-actions">
             <Link className="btn btn--primary" href="/contact">Tell us what you need</Link>
-            <a className="btn btn--outline-light" href={waLink("Hi Avenue Properties, I am looking for a rental property in Noida.")} target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a className="btn btn--outline-light" href={waLink("Hi Avenue Properties, I am looking for a rental property in Noida.", b)} target="_blank" rel="noopener">Ask on WhatsApp</a>
           </div>
         </div>
       </section>
       <section className="section section--white">
         <div className="shell">
-          <ListingBoard purpose="rent" segment="residential" initialKind={sp.kind || ""} initialLocality={sp.locality || ""} initialPrice={sp.price || ""} sortPriceLabel="Rent" footLabel="Need something else? Tell us" />
+          <ListingBoard purpose="rent" segment="residential" initialKind={sp.kind || ""} initialLocality={sp.locality || ""} initialPrice={sp.price || ""} properties={list} demo={demo} sortPriceLabel="Rent" footLabel="Need something else? Tell us" />
         </div>
       </section>
       <section className="sell section section--sm">
@@ -49,7 +51,7 @@ export default async function RentPage({
             <p>We photograph it, list it, screen the enquiries and bring you tenants who have already been checked — then draw up the rent agreement and handle the handover inventory.</p>
             <div className="sell-actions">
               <Link className="btn btn--light btn--lg" href="/contact#list">List it for rent</Link>
-              <a className="btn btn--outline-light btn--lg" href={telLink()}>Call the office</a>
+              <a className="btn btn--outline-light btn--lg" href={telLink(b)}>Call the office</a>
             </div>
           </div>
           <ol className="sell-steps reveal">

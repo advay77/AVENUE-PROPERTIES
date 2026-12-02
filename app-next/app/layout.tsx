@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
-import { SiteChrome } from "@/components/SiteChrome";
 import "./globals.css";
 
 const display = Plus_Jakarta_Sans({
@@ -38,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="no-js">
-        <SiteChrome>{children}</SiteChrome>
+        {children}
       </body>
     </html>
   );

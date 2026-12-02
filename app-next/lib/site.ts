@@ -1,7 +1,13 @@
 import raw from "./inventory.json";
 import { googleBusiness } from "./google";
 
-export const business = {
+export type Business = {
+  name: string; addressLine1: string; addressLine2: string; utilityAddress: string; locality: string; region: string; postalCode: string;
+  phoneDisplay: string; phoneDial: string; whatsapp: string; hours: string; hoursShort: string; nriHoursNote: string; email: string; mapsQuery: string;
+};
+
+/** Defaults. Live values come from Admin → Site content (see lib/data.ts). */
+export const business: Business = {
   name: "Avenue Properties",
   addressLine1: "Shop No. 27, Aims Golf Avenue 1",
   addressLine2: "Sector 75, Noida, Uttar Pradesh 201301",
@@ -22,17 +28,17 @@ export const business = {
 
 export const demoMode = true;
 
-export function telLink() {
-  return `tel:${business.phoneDial}`;
+export function telLink(b: Business = business) {
+  return `tel:${b.phoneDial}`;
 }
 
 export function mapsLink() {
   return googleBusiness.mapsUrl;
 }
 
-export function waLink(message?: string) {
-  const msg = message || `Hi ${business.name}, I would like to discuss a property.`;
-  return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(msg)}`;
+export function waLink(message?: string, b: Business = business) {
+  const msg = message || `Hi ${b.name}, I would like to discuss a property.`;
+  return `https://wa.me/${b.whatsapp}?text=${encodeURIComponent(msg)}`;
 }
 
 export type Property = {
@@ -67,7 +73,7 @@ export type Property = {
 
 export type Category = { name: string; sub: string; img: string; href: string };
 export type Locality = { name: string; sub: string; meta: string; img: string; href: string };
-export type Testimonial = { quote: string; name: string; role: string; avatar: string };
+export type Testimonial = { id?: string; quote: string; name: string; role: string; avatar: string };
 export type SampleReview = { author: string; rating: number; time: string; text: string; sample?: boolean };
 
 export const KIND_LABEL: Record<string, string> = {

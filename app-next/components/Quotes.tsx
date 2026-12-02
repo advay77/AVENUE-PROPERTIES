@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { testimonials } from "@/lib/site";
+import type { Testimonial } from "@/lib/site";
 
-export function Quotes() {
+export function Quotes({ testimonials }: { testimonials: Testimonial[] }) {
   const [at, setAt] = useState(0);
 
   useEffect(() => {
@@ -21,13 +21,13 @@ export function Quotes() {
     <div className="quotes reveal">
       <div className="quote-track">
         {testimonials.map((t, i) => (
-          <figure className={i === at ? "quote-card is-on" : "quote-card"} key={t.role}>
+          <figure className={i === at ? "quote-card is-on" : "quote-card"} key={(t.id || t.name) + i}>
             <span className="quote-mark" aria-hidden="true">
               “
             </span>
             <blockquote>{t.quote}</blockquote>
             <figcaption className="quote-foot">
-              <img loading="lazy" src={t.avatar} alt="" />
+              {t.avatar ? <img loading="lazy" src={t.avatar} alt="" /> : <span className="quote-initial" aria-hidden="true">{t.name.trim().charAt(0).toUpperCase()}</span>}
               <span className="quote-who">
                 <strong>{t.name}</strong>
                 <span>{t.role}</span>
@@ -49,7 +49,7 @@ export function Quotes() {
         </button>
         <div className="q-dots" role="tablist" aria-label="Choose testimonial">
           {testimonials.map((t, i) => (
-            <button key={t.role} className={i === at ? "q-dot is-on" : "q-dot"} type="button" aria-label={`Testimonial ${i + 1} of ${testimonials.length}`} onClick={() => go(i)} />
+            <button key={(t.id || t.name) + i} className={i === at ? "q-dot is-on" : "q-dot"} type="button" aria-label={`Testimonial ${i + 1} of ${testimonials.length}`} onClick={() => go(i)} />
           ))}
         </div>
       </div>

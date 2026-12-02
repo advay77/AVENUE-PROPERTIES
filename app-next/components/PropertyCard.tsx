@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useState, type MouseEvent } from "react";
 import { IconHeart, IconPin, IconWa } from "./icons";
 import { toast } from "./toast";
-import { demoMode, interestMessage, propertyHref, telLink, waLink, type Property } from "@/lib/site";
+import { interestMessage, propertyHref, telLink, waLink, type Property } from "@/lib/site";
+import { useBusiness } from "./BusinessContext";
 
 const KEY = "av_shortlist";
 
@@ -18,6 +19,7 @@ function readList() {
 }
 
 export function PropertyCard({ property, variant = "card" }: { property: Property; variant?: "card" | "row" }) {
+  const b = useBusiness();
   const [saved, setSaved] = useState(false);
   useEffect(() => {
     setSaved(readList().includes(property.id));
@@ -39,7 +41,7 @@ export function PropertyCard({ property, variant = "card" }: { property: Propert
 
   const href = propertyHref(property.id);
   const msg = interestMessage(property);
-  const badge = property.demo && demoMode;
+  const badge = property.demo;
   const articleClass = variant === "row" ? "prop-row reveal" : "prop-card reveal";
 
   return (
@@ -90,11 +92,11 @@ export function PropertyCard({ property, variant = "card" }: { property: Propert
             View details
           </Link>
           {variant === "row" ? (
-            <a className="btn btn--ghost" href={telLink()}>
+            <a className="btn btn--ghost" href={telLink(b)}>
               Call about this
             </a>
           ) : null}
-          <a className="btn btn--wa" href={waLink(msg)} target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">
+          <a className="btn btn--wa" href={waLink(msg, b)} target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">
             <IconWa />
           </a>
         </div>

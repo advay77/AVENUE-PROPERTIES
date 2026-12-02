@@ -859,3 +859,4 @@ pre.code{
   body{background:#fff}
   .section{padding-block:18px}
 }
+.quote-initial{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--tint-deep);color:var(--red-dark);font-family:var(--display);font-weight:800;font-size:19px}

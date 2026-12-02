@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { IconClose, IconFilter, IconGrid, IconInfo, IconList } from "./icons";
 import { PropertyCard } from "./PropertyCard";
-import { KIND_LABEL, properties, type Property } from "@/lib/site";
+import { KIND_LABEL, type Property } from "@/lib/site";
 
 type Scope = { purpose: "" | "buy" | "rent"; segment: "residential" | "commercial" };
 
@@ -16,7 +16,11 @@ export function ListingBoard({
   initialPrice = "",
   sortPriceLabel,
   footLabel,
+  properties,
+  demo = false,
 }: Scope & {
+  properties: Property[];
+  demo?: boolean;
   initialKind?: string;
   initialLocality?: string;
   initialPrice?: string;
@@ -30,7 +34,7 @@ export function ListingBoard({
         if (purpose && p.purpose !== purpose) return false;
         return true;
       }),
-    [purpose, segment]
+    [purpose, segment, properties]
   );
 
   const [kinds, setKinds] = useState<string[]>(initialKind ? [initialKind] : []);
@@ -236,7 +240,9 @@ export function ListingBoard({
           <div className="empty-state">
             <h3>Nothing matches those filters yet</h3>
             <p>
-              This page shows demo inventory, so the combination you picked may simply not exist in the sample set. Tell us what you are looking for and we will send matching options from live inventory.
+              {demo
+                ? "This page shows demo inventory, so the combination you picked may simply not exist in the sample set. Tell us what you are looking for and we will send matching options from live inventory."
+                : "Nothing listed right now matches that combination. Tell us what you are looking for and we will send matching options — new inventory comes in every week."}
             </p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <Link className="btn btn--primary" href="/contact">
@@ -279,12 +285,14 @@ export function ListingBoard({
           <div className="pagination" />
         )}
 
-        <p className="note" style={{ marginTop: 30 }}>
-          <IconInfo />
-          <span>
-            <strong>Demo inventory.</strong> These listings are illustrative and are not verified offers. Prices, areas and availability change daily — ask us for the current set before you plan a visit.
-          </span>
-        </p>
+        {demo ? (
+          <p className="note" style={{ marginTop: 30 }}>
+            <IconInfo />
+            <span>
+              <strong>Demo inventory.</strong> These listings are illustrative and are not verified offers. Prices, areas and availability change daily — ask us for the current set before you plan a visit.
+            </span>
+          </p>
+        ) : null}
       </div>
     </div>
   );

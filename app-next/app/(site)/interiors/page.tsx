@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { IconHome, IconWa } from "@/components/icons";
 import { waLink } from "@/lib/site";
+import { getBusiness } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: { absolute: "Interior Services in Noida — Avenue Properties" },
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
     "Residential and commercial interior fit-outs in Noida: modular kitchens, wardrobes, office layouts, renovation and rental-ready packages.",
 };
 
-export default function InteriorsPage() {
+export default async function InteriorsPage() {
+  const b = await getBusiness();
   return (
     <>
       <section className="page-hero">
@@ -23,7 +25,7 @@ export default function InteriorsPage() {
           <p className="ph-lede">A separate service from the property work. Once the keys are yours, we can take the flat, floor, shop or office from an empty shell to a finished, usable space.</p>
           <div className="ph-actions">
             <Link className="btn btn--primary" href="/contact">Book a consultation</Link>
-            <a className="btn btn--outline-light" href={waLink("Hi Avenue Properties, I would like to discuss interior services.")} target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a className="btn btn--outline-light" href={waLink("Hi Avenue Properties, I would like to discuss interior services.", b)} target="_blank" rel="noopener">Ask on WhatsApp</a>
           </div>
         </div>
       </section>
@@ -97,7 +99,7 @@ export default function InteriorsPage() {
             <p>Share the layout and what you want done. We will come back with a scope, an indicative budget and a realistic timeline before anyone visits the site.</p>
             <div className="sell-actions">
               <Link className="btn btn--light btn--lg" href="/contact">Book a consultation</Link>
-              <a className="btn btn--wa btn--lg" href={waLink("Hi Avenue Properties, I would like an interior consultation.")} target="_blank" rel="noopener">
+              <a className="btn btn--wa btn--lg" href={waLink("Hi Avenue Properties, I would like an interior consultation.", b)} target="_blank" rel="noopener">
                 <IconWa size={17} /> Send on WhatsApp
               </a>
             </div>

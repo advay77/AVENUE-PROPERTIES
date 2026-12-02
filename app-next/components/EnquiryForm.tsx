@@ -3,7 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { IconArrow, IconCheck, IconWa } from "./icons";
 import { saveEnquiry, toast } from "./toast";
-import { business, telLink, waLink } from "@/lib/site";
+import { telLink, waLink } from "@/lib/site";
+import { useBusiness } from "./BusinessContext";
 
 type Field = { name: string; phone: string; email: string; intent: string; budget: string; area: string; message: string; consent: boolean };
 
@@ -50,6 +51,7 @@ export function EnquiryForm({
   extra?: Record<string, string>;
   bare?: boolean;
 }) {
+  const b = useBusiness();
   const [fields, setFields] = useState<Field>({
     ...empty,
     intent: defaultIntent || intentOptions[0] || "",
@@ -191,12 +193,12 @@ export function EnquiryForm({
             {idPrefix === "f" || idPrefix === "h" ? <IconArrow /> : null}
           </button>
           {callLink ? (
-            <a className="btn btn--ghost btn--lg" href={telLink()}>
+            <a className="btn btn--ghost btn--lg" href={telLink(b)}>
               Or call us
             </a>
           ) : null}
           {whatsapp ? (
-            <a className="btn btn--wa btn--lg" href={waLink(whatsapp)} target="_blank" rel="noopener">
+            <a className="btn btn--wa btn--lg" href={waLink(whatsapp, b)} target="_blank" rel="noopener">
               {idPrefix === "l" ? null : <IconWa size={17} />} Send on WhatsApp
             </a>
           ) : null}
@@ -208,7 +210,7 @@ export function EnquiryForm({
           <strong>{okStrong}</strong> <span className="ok-detail">{ok}</span>
         </span>
       </div>
-      <span className="sr-only">{business.name}</span>
+      <span className="sr-only">{b.name}</span>
     </>
   );
 

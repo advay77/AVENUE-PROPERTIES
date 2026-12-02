@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PropertyCard } from "./PropertyCard";
-import { properties } from "@/lib/site";
+import type { Property } from "@/lib/site";
 
 const FILTERS = [
   ["all", "All"],
@@ -12,7 +12,7 @@ const FILTERS = [
   ["plot", "Plots"],
 ] as const;
 
-export function FeaturedGrid() {
+export function FeaturedGrid({ properties }: { properties: Property[] }) {
   const [filter, setFilter] = useState<(typeof FILTERS)[number][0]>("all");
   const all = properties.filter((p) => p.featured);
   const list = all.filter((p) => {

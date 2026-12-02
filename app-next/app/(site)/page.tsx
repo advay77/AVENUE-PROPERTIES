@@ -6,7 +6,8 @@ import { IconClock, IconHome, IconInfo, IconMail, IconPhone, IconPin, IconWa } f
 import { Reviews } from "@/components/Reviews";
 import { SearchConsole } from "@/components/SearchConsole";
 import { getGooglePlace } from "@/lib/google";
-import { business, categories, legacyHref, localities, mapsLink, sampleGoogleReviews, telLink, waLink } from "@/lib/site";
+import { categories, legacyHref, localities, mapsLink, sampleGoogleReviews, telLink, waLink } from "@/lib/site";
+import { getProperties, getSettings, toBusiness } from "@/lib/data";
 
 // Re-render the home page (and re-fetch Google reviews) at most every 20 minutes.
 export const revalidate = 1200;
@@ -27,20 +28,26 @@ const SOCIETIES = ["Aims Golf Avenue 1 & 2", "Gardenia Gateway", "Dasnac Jewel o
 const INTENTS = ["Buy a property", "Rent a property", "Sell my property", "Rent out my property", "Manage my property (NRI)", "Lease commercial space", "Discuss interior services"];
 
 export default async function HomePage() {
-  const google = await getGooglePlace(sampleGoogleReviews.map((review) => ({ ...review, photo: "" })));
+  const [google, settings, listings] = await Promise.all([
+    getGooglePlace(sampleGoogleReviews.map((review) => ({ ...review, photo: "" }))),
+    getSettings(),
+    getProperties(),
+  ]);
+  const business = toBusiness(settings);
+  const nri = settings.nriFamilies.trim();
   const agent: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     name: "Avenue Properties",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Shop No. 27, Aims Golf Avenue 1, Sector 75",
+      streetAddress: business.addressLine1,
       addressLocality: "Noida",
       addressRegion: "Uttar Pradesh",
       postalCode: "201301",
       addressCountry: "IN",
     },
-    telephone: "+91-70119-66691",
+    telephone: business.phoneDial,
     hasMap: google.profileUrl,
     openingHoursSpecification: [
       {
@@ -70,10 +77,11 @@ export default async function HomePage() {
           <div className="hero-copy">
             <span className="eyebrow">Sector 75 · Central Noida</span>
             <h1>
-              Your Trusted Real Estate Partner in Central Noida —<em>Built for Local & Global Clients.</em>
+              {settings.heroTitle}
+              <em>{settings.heroAccent}</em>
             </h1>
             <p className="hero-lede">
-              Specializing in verified resale homes, seamless rentals, and end-to-end property management in Sector 75, Noida. Trusted by homeowners, tenants, and NRI investors worldwide.
+              {settings.heroLede}
             </p>
             <div className="hero-actions">
               <Link className="btn btn--primary btn--lg" href="/buy">
@@ -151,9 +159,11 @@ export default async function HomePage() {
           <div className="reveal">
             <span className="eyebrow">NRI services</span>
             <h2>Managing Property in Noida from Abroad? We’ve Got You Covered.</h2>
-            <p>NRI families trust Avenue Properties to protect, lease, and sell their assets in Noida without needing to fly back for every step.</p>
+            <p>
+              {nri ? `Over ${nri.replace(/\+$/, "")}+ NRI families` : "NRI families"} trust Avenue Properties to protect, lease, and sell their assets in Noida without needing to fly back for every step.
+            </p>
             <div className="sell-actions">
-              <a className="btn btn--wa btn--lg" href={waLink("Hi Avenue Properties, I am an NRI and would like to discuss my property in Noida.")} target="_blank" rel="noopener">
+              <a className="btn btn--wa btn--lg" href={waLink("Hi Avenue Properties, I am an NRI and would like to discuss my property in Noida.", business)} target="_blank" rel="noopener">
                 <IconWa size={17} /> Connect with Our NRI Desk on WhatsApp
               </a>
             </div>
@@ -202,21 +212,27 @@ export default async function HomePage() {
         <div className="shell">
           <div className="sec-head sec-head--row reveal">
             <div className="sec-head-copy">
-              <span className="eyebrow">Sample inventory</span>
+              <span className="eyebrow">{listings.demo ? "Sample inventory" : "Available now"}</span>
               <h2>Featured properties</h2>
-              <p>Illustrative listings showing how inventory will appear. Live availability, pricing and photographs are shared on request.</p>
+              <p>
+                {listings.demo
+                  ? "Illustrative listings showing how inventory will appear. Live availability, pricing and photographs are shared on request."
+                  : "A selection of resale homes, rentals and commercial spaces we are handling right now. Ask us for the full, current list."}
+              </p>
             </div>
             <Link className="btn btn--ghost" href="/contact">
               Ask for live availability
             </Link>
           </div>
-          <FeaturedGrid />
-          <p className="note" style={{ marginTop: 30 }}>
-            <IconInfo />
-            <span>
-              <strong>Demo content.</strong> The listings above are illustrative examples used to show the card layout. They are not live inventory, and no price, area or availability shown here is a verified offer. Real listings, photographs and documents replace them once inventory is supplied.
-            </span>
-          </p>
+          <FeaturedGrid properties={listings.list} />
+          {listings.demo ? (
+            <p className="note" style={{ marginTop: 30 }}>
+              <IconInfo />
+              <span>
+                <strong>Demo content.</strong> The listings above are illustrative examples used to show the card layout. They are not live inventory, and no price, area or availability shown here is a verified offer. Real listings, photographs and documents replace them once inventory is supplied.
+              </span>
+            </p>
+          ) : null}
         </div>
       </section>
 
@@ -305,7 +321,7 @@ export default async function HomePage() {
               <Link className="btn btn--light btn--lg" href="/contact#list">
                 List your property
               </Link>
-              <a className="btn btn--wa btn--lg" href={waLink("Hi Avenue Properties, I would like to list my property.")} target="_blank" rel="noopener">
+              <a className="btn btn--wa btn--lg" href={waLink("Hi Avenue Properties, I would like to list my property.", business)} target="_blank" rel="noopener">
                 <IconWa size={17} /> Send details on WhatsApp
               </a>
             </div>
@@ -403,7 +419,7 @@ export default async function HomePage() {
                   <div>
                     <div className="k">Phone / International WhatsApp</div>
                     <div className="v">
-                      <a href={telLink()}>{business.phoneDisplay}</a>
+                      <a href={telLink(business)}>{business.phoneDisplay}</a>
                     </div>
                   </div>
                 </div>
@@ -431,10 +447,10 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="contact-actions">
-                <a className="btn btn--wa" href={waLink()} target="_blank" rel="noopener">
+                <a className="btn btn--wa" href={waLink(undefined, business)} target="_blank" rel="noopener">
                   <IconWa size={17} /> Chat on WhatsApp
                 </a>
-                <a className="btn btn--light" href={telLink()}>
+                <a className="btn btn--light" href={telLink(business)}>
                   Call the office
                 </a>
               </div>

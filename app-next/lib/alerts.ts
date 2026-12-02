@@ -13,8 +13,32 @@ function clip(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
+/** Optional CallMeBot number/key saved in Admin → Alerts; they override the env vars. */
+export type AlertOverrides = { callmebotPhone?: string; callmebotKey?: string };
+let overrides: AlertOverrides = {};
+export function setAlertOverrides(o: AlertOverrides) {
+  overrides = o;
+}
+
+function callMeBot() {
+  const phone = (overrides.callmebotPhone || process.env.CALLMEBOT_PHONE || "").replace(/\D/g, "");
+  const key = overrides.callmebotPhone && overrides.callmebotKey ? overrides.callmebotKey : process.env.CALLMEBOT_APIKEY || "";
+  return { phone, key };
+}
+
 function callMeBotConfigured() {
-  return Boolean(process.env.CALLMEBOT_PHONE && process.env.CALLMEBOT_APIKEY);
+  const c = callMeBot();
+  return Boolean(c.phone && c.key);
+}
+
+export function alertChannels() {
+  return {
+    callmebot: callMeBotConfigured() ? "+" + callMeBot().phone + (overrides.callmebotPhone ? " (set in admin)" : " (Vercel env)") : "",
+    whatsappCloud: whatsappCloudConfigured(),
+    telegram: Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID),
+    discord: Boolean(process.env.DISCORD_WEBHOOK_URL),
+    email: Boolean(process.env.WEB3FORMS_ACCESS_KEY),
+  };
 }
 
 function whatsappCloudConfigured() {
@@ -93,9 +117,9 @@ async function postJson(url: string, payload: unknown) {
 async function sendCallMeBot(text: string) {
   const url =
     "https://api.callmebot.com/whatsapp.php?phone=" +
-    encodeURIComponent(process.env.CALLMEBOT_PHONE || "") +
+    encodeURIComponent(callMeBot().phone) +
     "&apikey=" +
-    encodeURIComponent(process.env.CALLMEBOT_APIKEY || "") +
+    encodeURIComponent(callMeBot().key) +
     "&text=" +
     encodeURIComponent(text.slice(0, 1500));
   const res = await fetch(url, { signal: AbortSignal.timeout(10000) });

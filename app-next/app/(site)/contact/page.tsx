@@ -3,7 +3,8 @@ import Link from "next/link";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { IconClock, IconMail, IconPhone, IconPin, IconWa } from "@/components/icons";
 import { googleBusiness } from "@/lib/google";
-import { business, mapsLink, telLink, waLink } from "@/lib/site";
+import { mapsLink, telLink, waLink } from "@/lib/site";
+import { getBusiness } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: { absolute: "Contact Avenue Properties — Sector 75, Noida" },
@@ -15,7 +16,8 @@ const INTENTS = ["Buy a property", "Rent a property", "Sell my property", "Rent 
 const BUDGETS = ["Not decided yet", "Under ₹50 Lakh", "₹50 Lakh – ₹1 Crore", "₹1 Cr – ₹2 Cr", "₹2 Cr – ₹4 Cr", "Above ₹4 Cr", "Rental — monthly"];
 const LIST_INTENTS = ["Sell this property", "Rent it out", "Lease it (commercial)", "Just get a valuation"];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const business = await getBusiness();
   const map = `https://www.google.com/maps?q=${googleBusiness.lat},${googleBusiness.lng}&z=17&output=embed`;
   return (
     <>
@@ -28,8 +30,8 @@ export default function ContactPage() {
           <h1>Looking to Rent, Sell, or Manage Your Property in Noida?</h1>
           <p className="ph-lede">Visit our Sector 75 office or connect with us remotely from anywhere in the world. Open Monday – Sunday, {business.hoursShort} IST — with flexible video call slots for NRI clients.</p>
           <div className="ph-actions">
-            <a className="btn btn--primary" href={telLink()}>Call {business.phoneDisplay}</a>
-            <a className="btn btn--outline-light" href={waLink()} target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <a className="btn btn--primary" href={telLink(business)}>Call {business.phoneDisplay}</a>
+            <a className="btn btn--outline-light" href={waLink(undefined, business)} target="_blank" rel="noopener">Chat on WhatsApp</a>
           </div>
         </div>
       </section>
@@ -37,12 +39,12 @@ export default function ContactPage() {
       <section className="section section--white section--sm">
         <div className="shell">
           <div className="grid-3">
-            <a className="value-card reveal" href={telLink()}>
+            <a className="value-card reveal" href={telLink(business)}>
               <span className="value-ico"><IconPhone size={20} /></span>
               <h3>Call the office</h3>
               <p>{business.phoneDisplay}<br />Quickest for a same-day site visit.</p>
             </a>
-            <a className="value-card reveal" href={waLink()} target="_blank" rel="noopener">
+            <a className="value-card reveal" href={waLink(undefined, business)} target="_blank" rel="noopener">
               <span className="value-ico" style={{ background: "#E6F6ED", color: "#14703B" }}><IconWa size={20} /></span>
               <h3>WhatsApp</h3>
               <p>Send photographs, floor plans or a listing link and we will reply with options.</p>
@@ -50,7 +52,7 @@ export default function ContactPage() {
             <a className="value-card reveal" href={mapsLink()} target="_blank" rel="noopener">
               <span className="value-ico"><IconPin size={20} /></span>
               <h3>Visit the office</h3>
-              <p>Shop No. 27, Aims Golf Avenue 1, Sector 75, Noida — open all seven days.</p>
+              <p>{business.utilityAddress} — open all seven days.</p>
             </a>
           </div>
         </div>
@@ -69,7 +71,7 @@ export default function ContactPage() {
                 </div>
                 <div className="info-row">
                   <span className="info-ico"><IconPhone size={18} /></span>
-                  <div><div className="k">Phone / International WhatsApp</div><div className="v"><a href={telLink()}>{business.phoneDisplay}</a></div></div>
+                  <div><div className="k">Phone / International WhatsApp</div><div className="v"><a href={telLink(business)}>{business.phoneDisplay}</a></div></div>
                 </div>
                 {business.email ? (
                   <div className="info-row">
@@ -83,7 +85,7 @@ export default function ContactPage() {
                 </div>
               </div>
               <div className="contact-actions">
-                <a className="btn btn--wa" href={waLink()} target="_blank" rel="noopener">Chat on WhatsApp</a>
+                <a className="btn btn--wa" href={waLink(undefined, business)} target="_blank" rel="noopener">Chat on WhatsApp</a>
                 <a className="btn btn--light" href={mapsLink()} target="_blank" rel="noopener">Get directions</a>
               </div>
               <div className="map">
