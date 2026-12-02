@@ -1,26 +1,21 @@
 /**
- * Admin login: email + password, then a signed, http-only session cookie.
- * Uses Web Crypto so it also runs in middleware.
+ * Admin login: email + password from environment variables, then a signed,
+ * http-only session cookie. Uses Web Crypto so it also runs in middleware.
  *
- * Built-in login: ADMIN_EMAIL_DEFAULT plus a password that only the owner has.
- * The repo is public, so only a PBKDF2 hash of that (long, random) password is stored here.
- * To change the login, set ADMIN_EMAIL and ADMIN_PASSWORD in Vercel env vars (they override this).
+ *   ADMIN_EMAIL     login email
+ *   ADMIN_PASSWORD  login password (8+ characters)
+ *
+ * Locally they live in app-next/.env (git-ignored, never committed).
+ * On Vercel add the same two in Settings → Environment Variables.
  */
 export const SESSION_COOKIE = "av_admin";
 export const SESSION_DAYS = 7;
-
-const ADMIN_EMAIL_DEFAULT = "admin@avenueproperties.in";
-const DEFAULT_PASSWORD = {
-  salt: "579d812e12d72f10aaf5bbcbd2a6dc5c",
-  iterations: 310000,
-  hash: "9ca3b177f997f4603987eb19acdf4ae273f1c3c44a2230cf5a9982d6a5bdc4e5",
-};
 
 const enc = new TextEncoder();
 const hex = (buf: ArrayBuffer) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
 
 export function adminEmail() {
-  return (process.env.ADMIN_EMAIL || ADMIN_EMAIL_DEFAULT).trim().toLowerCase();
+  return (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
 }
 
 /**
@@ -42,7 +37,8 @@ function secret() {
 
 /** Why the admin cannot be used yet, or "" when it is ready. */
 export function adminSetupProblem() {
-  if (process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD.length < 8) return "ADMIN_PASSWORD in Vercel must be at least 8 characters.";
+  if (!adminEmail() || !process.env.ADMIN_PASSWORD) return "Admin login is not set up. Add ADMIN_EMAIL and ADMIN_PASSWORD (in .env locally, or Vercel → Settings → Environment Variables), then restart / redeploy.";
+  if (process.env.ADMIN_PASSWORD.length < 8) return "ADMIN_PASSWORD must be at least 8 characters.";
   if (!secret()) return "Connect the database first: in Vercel open this project → Storage → Create Database → Upstash for Redis → connect it to this project, then redeploy.";
   return "";
 }
@@ -63,22 +59,11 @@ function safeEqual(a: string, b: string) {
   return diff === 0;
 }
 
-async function pbkdf2(password: string, saltHex: string, iterations: number) {
-  const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
-  const salt = new Uint8Array(saltHex.match(/../g)!.map((h) => parseInt(h, 16)));
-  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations }, key, 256));
-}
-
 export async function credentialsMatch(email: string, password: string) {
   if (!adminConfigured()) return false;
   const emailOk = safeEqual(email.trim().toLowerCase(), adminEmail());
-  let pwOk: boolean;
-  if (process.env.ADMIN_PASSWORD) {
-    // Compare digests so timing does not leak the password length.
-    pwOk = safeEqual(await hmac("pw:" + password), await hmac("pw:" + process.env.ADMIN_PASSWORD));
-  } else {
-    pwOk = safeEqual(await pbkdf2(password, DEFAULT_PASSWORD.salt, DEFAULT_PASSWORD.iterations), DEFAULT_PASSWORD.hash);
-  }
+  // Compare digests so timing does not leak the password length.
+  const pwOk = safeEqual(await hmac("pw:" + password), await hmac("pw:" + (process.env.ADMIN_PASSWORD || "")));
   return emailOk && pwOk;
 }
 
