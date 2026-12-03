@@ -285,6 +285,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .drawer a.is-current{color:var(--red)}
 .drawer a svg{opacity:.3}
 .drawer .drawer-actions{display:grid;gap:10px;padding:16px 0 26px}
+.drawer .drawer-actions .btn{justify-content:center;padding:14px 22px;border:1px solid var(--btn-bd);font-size:15px}
+.drawer .drawer-actions .btn--ghost{--btn-bd:var(--line)}
 .drawer .drawer-meta{padding-bottom:26px;font-size:13.5px;color:var(--muted);line-height:1.6}
 
 /* Seven top-level links stop fitting below ~1100px, so the menu moves into
@@ -441,7 +443,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .cat-card:hover .cat-arrow{opacity:1;transform:none;background:var(--red)}
 @media(max-width:1024px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cat-card{min-height:190px}.cat-body{padding:15px}}
-@media(max-width:390px){.cat-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.cat-grid .cat-card:last-child:nth-child(odd){grid-column:1 / -1;min-height:160px}}
+@media(max-width:339px){.cat-grid{grid-template-columns:1fr}}
 
 /* ---------- 11  PROPERTY CARDS -------------------------------------------- */
 .prop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -574,8 +577,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .gallery .media{cursor:zoom-in}
 .gallery .media:hover img{transform:scale(1.04)}
 @media(max-width:680px){
-  .gallery{grid-template-columns:repeat(2,1fr)}
-  .gallery .media:first-child{grid-column:span 2}
+  .gallery{grid-template-columns:repeat(3,1fr);gap:8px}
+  .gallery .media:first-child{grid-column:span 3}
 }
 
 .detail-head{display:grid;gap:12px;margin-top:28px}
@@ -597,7 +600,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .amenities li{display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid var(--line-soft);border-radius:var(--r-sm);background:#fff;font-size:14.5px}
 .amenities svg{color:var(--green);flex:none}
 @media(max-width:860px){.amenities{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.amenities{grid-template-columns:1fr}}
+@media(max-width:520px){.amenities{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.amenities li{padding:10px 11px;font-size:13.5px;gap:7px}}
+@media(max-width:339px){.amenities{grid-template-columns:1fr}}
 
 .detail-aside{position:sticky;top:calc(var(--nav-h) + 16px);display:grid;gap:16px}
 @media(max-width:1024px){.detail-aside{position:static}}
@@ -655,7 +659,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 @media(max-width:520px){
   .loc-grid{grid-template-columns:1fr}
-  .loc-grid .loc-card{grid-column:span 1}
+  .loc-grid .loc-card,.loc-grid .loc-card:nth-child(n){grid-column:auto}
 }
 
 /* ---------- 16  SELL BAND ------------------------------------------------- */
@@ -800,7 +804,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .site-footer{background:#17181A;color:rgba(255,255,255,.62);font-size:14.5px}
 .foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.25fr;gap:clamp(24px,4vw,52px);padding-block:clamp(44px,6vw,76px)}
 @media(max-width:1024px){.foot-top{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.foot-top{grid-template-columns:1fr}}
+@media(max-width:520px){.foot-top{grid-template-columns:1fr 1fr;row-gap:30px}.foot-about,.foot-top > :last-child{grid-column:1 / -1}}
 .foot-about p{margin-top:18px;max-width:38ch;line-height:1.65}
 .foot-about .brand-name{color:#fff}
 .foot-about .brand-name span{color:#fff}
@@ -826,9 +830,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 .fab--wa:hover{transform:scale(1.07) translateY(-2px);box-shadow:0 14px 36px rgba(31,168,85,.5)}
 .fab--call{background:var(--red);box-shadow:0 10px 30px rgba(201,20,39,.35);display:none}
 .fab--call:hover{transform:scale(1.07) translateY(-2px)}
+.fab-label{display:none}
+/* Phones: a slim Call | WhatsApp bar pinned to the bottom, with space reserved so it never covers content. */
 @media(max-width:680px){
-  .fab--call{display:grid}
-  .fab{width:50px;height:50px}
+  .site-footer{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .fab-stack{left:0;right:0;bottom:0;grid-template-columns:1fr 1fr;justify-items:stretch;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(16,16,18,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .fab-stack.is-hidden{display:none}
+  .fab,.fab--call{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:var(--r-pill);gap:8px;box-shadow:none;font-family:var(--display);font-weight:700;font-size:15px}
+  .fab svg{width:19px;height:19px}
+  .fab-label{display:inline}
+  .fab:hover{transform:none}
+  .toast-wrap{bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 
 .toast-wrap{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;display:grid;gap:8px;width:min(420px,calc(100vw - 32px))}
@@ -881,3 +893,31 @@ pre.code{
   .brand-mark{width:36px;height:36px}
   .nav-cta .btn{padding:10px 12px}
 }
+
+/* ---------- Phone layout fixes ---------- */
+.f-actions{display:flex;gap:11px;flex-wrap:wrap}
+@media(max-width:560px){
+  .f-actions,.contact-actions{flex-direction:column;align-items:stretch}
+  .f-actions .btn,.contact-actions .btn{width:100%}
+  .sell-actions .btn{white-space:nowrap;font-size:clamp(12.5px,3.6vw,15px);padding-inline:14px}
+  .sec-head .btn,.sec-head--row .btn{align-self:flex-start}
+  .prop-card .media{aspect-ratio:16/10}
+}
+/* Home page: featured properties swipe sideways on phones instead of a very long stack. */
+@media(max-width:680px){
+  .prop-grid.prop-grid--swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--gutter,16px) * -1);padding:4px var(--gutter,16px) 14px;scrollbar-width:none}
+  .prop-grid--swipe::-webkit-scrollbar{display:none}
+  .prop-grid--swipe > *{flex:0 0 86%;scroll-snap-align:center}
+}
+.chip-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+@media(max-width:680px){
+  .chip-row{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);margin-bottom:18px;scrollbar-width:none}
+  .chip-row::-webkit-scrollbar{display:none}
+  .chip-row .chip{flex:none}
+}
+@media(max-width:680px){
+  .gr-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--gutter) * -1);padding:2px var(--gutter) 10px;scrollbar-width:none}
+  .gr-track::-webkit-scrollbar{display:none}
+  .gr-track > *{flex:0 0 86%;scroll-snap-align:center}
+}
+@media(max-width:520px){.amenities--wide{grid-template-columns:1fr}.amenities--wide li{font-size:14.5px;padding:12px 14px}}

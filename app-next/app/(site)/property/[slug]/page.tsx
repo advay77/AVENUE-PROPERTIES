@@ -99,7 +99,7 @@ export default async function PropertyPage({ params }: { params: Promise<Params>
               </div>
               <div className="detail-block">
                 <h2>Highlights</h2>
-                <ul className="amenities">
+                <ul className="amenities amenities--wide">
                   {p.highlights.map((h) => (
                     <li key={h}><IconCheck /><span>{h}</span></li>
                   ))}

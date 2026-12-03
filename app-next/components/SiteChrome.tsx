@@ -261,12 +261,14 @@ export function SiteChrome({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
-      <div className="fab-stack">
+      <div className={open ? "fab-stack is-hidden" : "fab-stack"}>
         <a className="fab fab--call" href={telLink(b)} aria-label="Call Avenue Properties">
           <IconPhone size={22} />
+          <span className="fab-label">Call</span>
         </a>
         <a className="fab fab--wa" href={waLink(undefined, b)} target="_blank" rel="noopener" aria-label="Chat with Avenue Properties on WhatsApp">
           <IconWa size={26} />
+          <span className="fab-label">WhatsApp</span>
         </a>
       </div>
     </>

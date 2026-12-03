@@ -26,14 +26,14 @@ export function FeaturedGrid({ properties }: { properties: Property[] }) {
 
   return (
     <>
-      <div className="filters" role="group" aria-label="Filter properties" style={{ display: "flex", flexWrap: "wrap", gap: 9, marginBottom: 28 }}>
+      <div className="filters chip-row" role="group" aria-label="Filter properties">
         {FILTERS.map(([id, label]) => (
           <button key={id} className={filter === id ? "chip is-on" : "chip"} type="button" onClick={() => setFilter(id)}>
             {label}
           </button>
         ))}
       </div>
-      <div className="prop-grid">
+      <div className="prop-grid prop-grid--swipe">
         {list.map((p) => (
           <PropertyCard key={p.id} property={p} />
         ))}
