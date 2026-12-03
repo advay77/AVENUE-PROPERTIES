@@ -357,6 +357,14 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero-mark svg{color:var(--red-bright);flex:none}
 .hero-mark a{display:inline-flex;align-items:center;gap:inherit;color:inherit}
 @media(max-width:680px){.hero-mark{border-radius:18px;line-height:1.4}}
+@media(max-width:520px){
+  .hero-actions{margin-top:18px;gap:8px}
+  .hero-actions .btn{padding:11px 12px;font-size:12px;gap:7px}
+  .hero-actions .btn svg{width:15px;height:15px}
+  .hero-marks{margin-top:16px;gap:6px}
+  .hero-mark{padding:6px 11px 6px 9px;gap:6px;font-size:11px;border-radius:14px}
+  .hero-mark svg{width:13px;height:13px}
+}
 @media(max-width:680px){.hero-bg img{object-position:center 50%}}
 
 /* ---------- 08  PAGE HERO (inner pages) ----------------------------------- */
