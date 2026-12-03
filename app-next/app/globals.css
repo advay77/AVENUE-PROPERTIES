@@ -131,6 +131,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);border-radius:2px;flex:none}
 .section--ink .eyebrow,.hero .eyebrow,.sell .eyebrow{color:var(--red-bright)}
 .section--ink .eyebrow::before,.hero .eyebrow::before,.sell .eyebrow::before{background:var(--red-bright)}
+.hero .eyebrow{font-weight:800;font-size:clamp(12px,1.15vw,14px)}
 
 .btn{
   --btn-bg:var(--red); --btn-fg:#fff; --btn-bd:transparent;
