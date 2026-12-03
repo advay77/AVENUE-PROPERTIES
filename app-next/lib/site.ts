@@ -9,12 +9,12 @@ export type Business = {
 /** Defaults. Live values come from Admin → Site content (see lib/data.ts). */
 export const business: Business = {
   name: "Avenue Properties",
-  addressLine1: "Shop No. 27, Aims Golf Avenue 1",
-  addressLine2: "Sector 75, Noida, Uttar Pradesh 201301",
-  utilityAddress: "Shop No. 27, Aims Golf Avenue 1, Sector 75, Noida",
+  addressLine1: "Shop No 27, Aims Golf Avenue 1, Plot No GH02",
+  addressLine2: "Behind Spectrum Mall, Sector 75, Noida 201307",
+  utilityAddress: "Shop No 27, Aims Golf Avenue 1, Plot No GH02, Behind Spectrum Mall, Sector 75, Noida 201307",
   locality: "Noida",
   region: "Uttar Pradesh",
-  postalCode: "201301",
+  postalCode: "201307",
   phoneDisplay: "+91 70119 66691",
   phoneDial: "+917011966691",
   whatsapp: "917011966691",
@@ -23,7 +23,7 @@ export const business: Business = {
   nriHoursNote: "Flexible video call slots available for NRI clients",
   // Fill in to show an email address on the site, e.g. "info@avenuepropertiesnoida.com".
   email: "",
-  mapsQuery: "Aims Golf Avenue 1, Sector 75, Noida, Uttar Pradesh 201301",
+  mapsQuery: "Aims Golf Avenue 1, Plot No GH02, Behind Spectrum Mall, Sector 75, Noida, Uttar Pradesh 201307",
 };
 
 export const demoMode = true;

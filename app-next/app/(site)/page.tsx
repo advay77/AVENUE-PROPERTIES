@@ -45,7 +45,7 @@ export default async function HomePage() {
       streetAddress: business.addressLine1,
       addressLocality: "Noida",
       addressRegion: "Uttar Pradesh",
-      postalCode: "201301",
+      postalCode: "201307",
       addressCountry: "IN",
     },
     telephone: business.phoneDial,
@@ -101,7 +101,9 @@ export default async function HomePage() {
                 <IconHome /> Resale & rentals
               </li>
               <li className="hero-mark">
-                <IconPin /> Sector 75, Noida
+                <a href={mapsLink()} target="_blank" rel="noopener">
+                  <IconPin /> {business.utilityAddress}
+                </a>
               </li>
               <li className="hero-mark">
                 <IconClock /> Open all days, {business.hoursShort}
