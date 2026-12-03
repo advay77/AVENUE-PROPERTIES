@@ -52,11 +52,21 @@ const TTL = 3600;
 
 /** Uncached read, for the admin panel and the alerts API. */
 export async function readSettings(): Promise<SiteSettings> {
-  const saved = await getJSON<Partial<SiteSettings>>("settings");
-  return { ...DEFAULT_SETTINGS, ...(saved || {}) };
+  return withDefaults(await getJSON<Partial<SiteSettings>>("settings"));
 }
 
-export const getSettings = unstable_cache(readSettings, ["settings"], { tags: [SITE_TAG], revalidate: TTL });
+// Old default address: if it was saved unchanged from the admin panel, use the current default instead.
+const OLD_ADDRESS: Partial<SiteSettings> = { addressLine1: "Shop No. 27, Aims Golf Avenue 1", addressLine2: "Sector 75, Noida, Uttar Pradesh 201301" };
+
+function withDefaults(saved: Partial<SiteSettings> | null): SiteSettings {
+  const s = { ...(saved || {}) };
+  for (const k of ["addressLine1", "addressLine2"] as const) if (s[k] === OLD_ADDRESS[k]) delete s[k];
+  return { ...DEFAULT_SETTINGS, ...s };
+}
+
+// Only the saved values are cached; defaults are merged on every render so code changes show up at once.
+const getSavedSettings = unstable_cache(() => getJSON<Partial<SiteSettings>>("settings"), ["settings-saved"], { tags: [SITE_TAG], revalidate: TTL });
+export const getSettings = async () => withDefaults(await getSavedSettings());
 
 export function toBusiness(s: SiteSettings): Business {
   const utility = s.addressLine1 + ", " + s.addressLine2.replace(/,?\s*Uttar Pradesh.*$/i, "");

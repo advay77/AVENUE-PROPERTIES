@@ -9,7 +9,7 @@ import { getBusiness } from "@/lib/data";
 export const metadata: Metadata = {
   title: { absolute: "Contact Avenue Properties — Sector 75, Noida" },
   description:
-    "Visit Avenue Properties at Shop No. 27, Aims Golf Avenue 1, Sector 75, Noida, or connect remotely from anywhere in the world. Call or WhatsApp +91 70119 66691, open 10 AM to 7:30 PM IST every day.",
+    "Visit Avenue Properties at Shop No 27, Aims Golf Avenue 1, Plot No GH02, behind Spectrum Mall, Sector 75, Noida 201307, or connect remotely from anywhere in the world. Call or WhatsApp +91 70119 66691, open 10 AM to 7:30 PM IST every day.",
 };
 
 const INTENTS = ["Buy a property", "Rent a property", "Sell my property", "Rent out my property", "Manage my property (NRI)", "Lease commercial space", "Discuss interior services"];
