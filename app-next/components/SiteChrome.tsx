@@ -112,7 +112,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                 <span className="brand-name">
                   Avenue<span>Properties</span>
                 </span>
-                <span className="brand-tag">Sell · Buy · Rent</span>
+                <span className="brand-tag">Buy · Sell · Rent</span>
               </span>
             </Link>
 
@@ -187,7 +187,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                   <span className="brand-name">
                     Avenue<span>Properties</span>
                   </span>
-                  <span className="brand-tag">Sell · Buy · Rent</span>
+                  <span className="brand-tag">Buy · Sell · Rent</span>
                 </span>
               </Link>
               <p>
