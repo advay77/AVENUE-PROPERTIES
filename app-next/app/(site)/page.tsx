@@ -78,8 +78,7 @@ export default async function HomePage() {
           <div className="hero-copy">
             <span className="eyebrow">Noida · Greater Noida · NCR</span>
             <h1>
-              {settings.heroTitle}
-              <em>{settings.heroAccent}</em>
+              {settings.heroTitle} <em>{settings.heroAccent}</em>
             </h1>
             <p className="hero-lede">
               {settings.heroLede}
