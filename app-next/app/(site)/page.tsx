@@ -78,8 +78,7 @@ export default async function HomePage() {
           <div className="hero-copy">
             <span className="eyebrow">Noida · Greater Noida · NCR</span>
             <h1>
-              <HeroTitle text={settings.heroTitle} />
-              <em>{settings.heroAccent}</em>
+              {settings.heroTitle} <em>{settings.heroAccent}</em>
             </h1>
             <p className="hero-lede">
               {settings.heroLede}
@@ -604,16 +603,5 @@ function Step({ n, title, body }: { n: string; title: string; body: string }) {
         {body}
       </span>
     </li>
-  );
-}
-
-/** On phones, the part up to the first comma stays on one line ("…Partner in Noida,"). */
-function HeroTitle({ text }: { text: string }) {
-  const i = text.indexOf(", ");
-  if (i < 0) return <>{text}</>;
-  return (
-    <>
-      <span className="hero-l1">{text.slice(0, i + 1)}</span> {text.slice(i + 2)}
-    </>
   );
 }
