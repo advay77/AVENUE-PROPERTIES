@@ -255,7 +255,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .brand-name{font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:.01em;line-height:1;text-transform:uppercase;white-space:nowrap;color:var(--red);-webkit-text-stroke:.7px currentColor;paint-order:stroke fill}
 .brand-name span{margin-left:.28em}
 .brand-text{display:flex;flex-direction:column;align-items:center;gap:6px}
-.brand-tag{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.34em;margin-right:-.34em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;line-height:1}
+.brand-tag{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.34em;margin-right:-.34em;text-transform:uppercase;color:var(--red);white-space:nowrap;line-height:1}
 
 .nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
 .nav-links a{
@@ -335,7 +335,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero-lede{margin-top:20px;max-width:56ch;font-size:clamp(15px,1.4vw,18.5px);color:rgba(255,255,255,.78)}
 .hero-marks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
-@media(max-width:560px){.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .btn{width:100%;white-space:normal;text-align:center}}
+@media(max-width:560px){
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%;white-space:nowrap;text-align:center;padding:15px 14px;font-size:clamp(12.5px,3.7vw,15px);gap:8px}
+}
 .society-list{display:flex;flex-wrap:wrap;gap:9px;list-style:none;padding:0;margin:0}
 .society-list li{padding:9px 15px;border-radius:999px;background:var(--tint);border:1px solid var(--tint-deep);color:var(--ink);font-size:14px;font-weight:600}
 .hero-mark{
@@ -871,3 +874,10 @@ pre.code{
   .section{padding-block:18px}
 }
 .quote-initial{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--tint-deep);color:var(--red-dark);font-family:var(--display);font-weight:800;font-size:19px}
+@media(max-width:360px){
+  .brand{gap:8px}
+  .brand-name{font-size:14px}
+  .brand-tag{font-size:7.5px;letter-spacing:.26em;margin-right:-.26em}
+  .brand-mark{width:36px;height:36px}
+  .nav-cta .btn{padding:10px 12px}
+}
