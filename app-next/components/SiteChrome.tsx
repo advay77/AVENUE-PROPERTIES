@@ -108,8 +108,11 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           <nav className="nav" aria-label="Primary">
             <Link className="brand" href="/" aria-label="Avenue Properties, home">
               <BrandLogo />
-              <span className="brand-name">
-                Avenue<span>Properties</span>
+              <span className="brand-text">
+                <span className="brand-name">
+                  Avenue<span>Properties</span>
+                </span>
+                <span className="brand-tag">Sell · Buy · Rent</span>
               </span>
             </Link>
 
@@ -180,8 +183,11 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             <div className="foot-about">
               <Link className="brand" href="/">
                 <BrandLogo />
-                <span className="brand-name">
-                  Avenue<span>Properties</span>
+                <span className="brand-text">
+                  <span className="brand-name">
+                    Avenue<span>Properties</span>
+                  </span>
+                  <span className="brand-tag">Sell · Buy · Rent</span>
                 </span>
               </Link>
               <p>
