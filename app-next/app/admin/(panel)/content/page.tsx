@@ -14,8 +14,9 @@ export default async function ContentPage({ searchParams }: { searchParams: SP }
       <form action={saveContent} className="adm-form adm-card">
         <h2>Contact details</h2>
         <div className="adm-cols">
-          <label className="adm-field"><span>Phone (as shown on the site)</span><input name="phoneDisplay" required defaultValue={s.phoneDisplay} placeholder="+91 70119 66691" /></label>
-          <label className="adm-field"><span>WhatsApp number (country code, digits only)</span><input name="whatsapp" inputMode="numeric" defaultValue={s.whatsapp} placeholder="917011966691" /></label>
+          <label className="adm-field"><span>Phone (as shown on the site)</span><input name="phoneDisplay" required defaultValue={s.phoneDisplay} placeholder="+91 70119 66692" /></label>
+          <label className="adm-field"><span>WhatsApp number (country code, digits only)</span><input name="whatsapp" inputMode="numeric" defaultValue={s.whatsapp} placeholder="917011966692" /></label>
+          <label className="adm-field"><span>Other numbers (contact page, one per line)</span><textarea name="otherPhones" rows={3} defaultValue={s.otherPhones} placeholder={"+91 70119 66691\n+91 70118 64013"} /></label>
           <label className="adm-field"><span>Email (leave empty to hide)</span><input name="email" type="email" defaultValue={s.email} placeholder="info@yourdomain.com" /></label>
         </div>
         <div className="adm-cols">

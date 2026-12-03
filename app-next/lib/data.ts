@@ -8,6 +8,8 @@ export type SiteSettings = {
   phoneDisplay: string;
   phoneDial: string;
   whatsapp: string;
+  /** Extra numbers shown on the contact page, one per line. */
+  otherPhones: string;
   email: string;
   addressLine1: string;
   addressLine2: string;
@@ -34,6 +36,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   phoneDisplay: defaultBusiness.phoneDisplay,
   phoneDial: defaultBusiness.phoneDial,
   whatsapp: defaultBusiness.whatsapp,
+  otherPhones: defaultBusiness.otherPhones.join("\n"),
   email: defaultBusiness.email,
   addressLine1: defaultBusiness.addressLine1,
   addressLine2: defaultBusiness.addressLine2,
@@ -55,12 +58,18 @@ export async function readSettings(): Promise<SiteSettings> {
   return withDefaults(await getJSON<Partial<SiteSettings>>("settings"));
 }
 
-// Old default address: if it was saved unchanged from the admin panel, use the current default instead.
-const OLD_ADDRESS: Partial<SiteSettings> = { addressLine1: "Shop No. 27, Aims Golf Avenue 1", addressLine2: "Sector 75, Noida, Uttar Pradesh 201301" };
+// Old defaults: if they were saved unchanged from the admin panel, use the current defaults instead.
+const OLD_DEFAULTS: Partial<SiteSettings> = {
+  addressLine1: "Shop No. 27, Aims Golf Avenue 1",
+  addressLine2: "Sector 75, Noida, Uttar Pradesh 201301",
+  phoneDisplay: "+91 70119 66691",
+  phoneDial: "+917011966691",
+  whatsapp: "917011966691",
+};
 
 function withDefaults(saved: Partial<SiteSettings> | null): SiteSettings {
   const s = { ...(saved || {}) };
-  for (const k of ["addressLine1", "addressLine2"] as const) if (s[k] === OLD_ADDRESS[k]) delete s[k];
+  for (const k of Object.keys(OLD_DEFAULTS) as (keyof typeof OLD_DEFAULTS)[]) if (s[k] === OLD_DEFAULTS[k]) delete s[k];
   return { ...DEFAULT_SETTINGS, ...s };
 }
 
@@ -75,6 +84,7 @@ export function toBusiness(s: SiteSettings): Business {
     phoneDisplay: s.phoneDisplay,
     phoneDial: s.phoneDial,
     whatsapp: s.whatsapp,
+    otherPhones: s.otherPhones.split(/[\n,]+/).map((x) => x.trim()).filter(Boolean),
     email: s.email,
     addressLine1: s.addressLine1,
     addressLine2: s.addressLine2,

@@ -9,7 +9,7 @@ import { getBusiness } from "@/lib/data";
 export const metadata: Metadata = {
   title: { absolute: "Contact Avenue Properties — Sector 75, Noida" },
   description:
-    "Visit Avenue Properties at Shop No 27, Aims Golf Avenue 1, Plot No GH02, behind Spectrum Mall, Sector 75, Noida 201307, or connect remotely from anywhere in the world. Call or WhatsApp +91 70119 66691, open 10 AM to 7:30 PM IST every day.",
+    "Visit Avenue Properties at Shop No 27, Aims Golf Avenue 1, Plot No GH02, behind Spectrum Mall, Sector 75, Noida 201307, or connect remotely from anywhere in the world. Call or WhatsApp +91 70119 66692, open 10 AM to 7:30 PM IST every day.",
 };
 
 const INTENTS = ["Buy a property", "Rent a property", "Sell my property", "Rent out my property", "Manage my property (NRI)", "Lease commercial space", "Discuss interior services"];
@@ -71,7 +71,12 @@ export default async function ContactPage() {
                 </div>
                 <div className="info-row">
                   <span className="info-ico"><IconPhone size={18} /></span>
-                  <div><div className="k">Phone / International WhatsApp</div><div className="v"><a href={telLink(business)}>{business.phoneDisplay}</a></div></div>
+                  <div><div className="k">Phone / International WhatsApp</div><div className="v">
+                      <a href={telLink(business)}>{business.phoneDisplay}</a> <small>(primary)</small>
+                      {business.otherPhones.map((n) => (
+                        <span key={n}><br /><a href={"tel:+" + n.replace(/\D/g, "")}>{n}</a></span>
+                      ))}
+                    </div></div>
                 </div>
                 {business.email ? (
                   <div className="info-row">
