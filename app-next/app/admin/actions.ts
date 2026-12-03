@@ -226,7 +226,7 @@ export async function saveContent(fd: FormData) {
   await guarded("/admin/content", async () => {
     const phoneDisplay = text(fd, "phoneDisplay", 30);
     const digits = phoneDisplay.replace(/\D/g, "");
-    if (digits.length < 10) throw new UserError("Enter a valid phone number with country code, e.g. +91 70119 66691.");
+    if (digits.length < 10) throw new UserError("Enter a valid phone number with country code, e.g. +91 70119 66692.");
     const wa = text(fd, "whatsapp", 30).replace(/\D/g, "") || digits;
     const email = text(fd, "email", 80);
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new UserError("That email address does not look right.");
@@ -234,6 +234,12 @@ export async function saveContent(fd: FormData) {
       phoneDisplay,
       phoneDial: "+" + digits,
       whatsapp: wa,
+      otherPhones: text(fd, "otherPhones", 200)
+        .split(/[\n,]+/)
+        .map((x) => x.trim())
+        .filter((x) => x.replace(/\D/g, "").length >= 10)
+        .slice(0, 5)
+        .join("\n"),
       email,
       addressLine1: text(fd, "addressLine1", 120) || DEFAULT_SETTINGS.addressLine1,
       addressLine2: text(fd, "addressLine2", 120) || DEFAULT_SETTINGS.addressLine2,
@@ -262,7 +268,7 @@ export async function saveAlerts(fd: FormData) {
     const phone = text(fd, "callmebotPhone", 20).replace(/\D/g, "");
     const key = text(fd, "callmebotKey", 40);
     const current = await readSettings();
-    if (phone && phone.length < 11) throw new UserError("Enter the WhatsApp number with country code, e.g. 917011966691.");
+    if (phone && phone.length < 11) throw new UserError("Enter the WhatsApp number with country code, e.g. 917011966692.");
     if (phone && !key && phone !== current.callmebotPhone) throw new UserError("Enter the CallMeBot API key for this new number.");
     await saveSettings({
       visitAlerts: fd.get("visitAlerts") === "on",

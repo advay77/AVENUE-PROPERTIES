@@ -3,7 +3,7 @@ import { googleBusiness } from "./google";
 
 export type Business = {
   name: string; addressLine1: string; addressLine2: string; utilityAddress: string; locality: string; region: string; postalCode: string;
-  phoneDisplay: string; phoneDial: string; whatsapp: string; hours: string; hoursShort: string; nriHoursNote: string; email: string; mapsQuery: string;
+  phoneDisplay: string; phoneDial: string; whatsapp: string; otherPhones: string[]; hours: string; hoursShort: string; nriHoursNote: string; email: string; mapsQuery: string;
 };
 
 /** Defaults. Live values come from Admin → Site content (see lib/data.ts). */
@@ -15,9 +15,10 @@ export const business: Business = {
   locality: "Noida",
   region: "Uttar Pradesh",
   postalCode: "201307",
-  phoneDisplay: "+91 70119 66691",
-  phoneDial: "+917011966691",
-  whatsapp: "917011966691",
+  phoneDisplay: "+91 70119 66692",
+  phoneDial: "+917011966692",
+  whatsapp: "917011966692",
+  otherPhones: ["+91 70119 66691", "+91 70118 64013"],
   hours: "10:00 AM – 7:30 PM IST, Monday to Sunday",
   hoursShort: "10 AM – 7:30 PM",
   nriHoursNote: "Flexible video call slots available for NRI clients",

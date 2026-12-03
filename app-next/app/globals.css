@@ -41,6 +41,7 @@
 :root{
   /* brand */
   --red:#C91427;
+  --red-bright:#F0172C;
   --red-dark:#8F1020;
   --red-press:#A50F1F;
   --tint:#FFF5F4;
@@ -128,8 +129,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   letter-spacing:.16em;text-transform:uppercase;color:var(--red);
 }
 .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);border-radius:2px;flex:none}
-.section--ink .eyebrow,.hero .eyebrow,.sell .eyebrow{color:#FF8E8E}
-.section--ink .eyebrow::before,.hero .eyebrow::before,.sell .eyebrow::before{background:#FF8E8E}
+.section--ink .eyebrow,.hero .eyebrow,.sell .eyebrow{color:var(--red-bright)}
+.section--ink .eyebrow::before,.hero .eyebrow::before,.sell .eyebrow::before{background:var(--red-bright)}
 
 .btn{
   --btn-bg:var(--red); --btn-fg:#fff; --btn-bd:transparent;
@@ -229,7 +230,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .form-ok svg{flex:none;margin-top:2px}
 
 /* ---------- 06  HEADER & NAV ---------------------------------------------- */
-.utility{background:var(--ink);color:#FF5A6A;font-size:13px;font-weight:600}
+.utility{background:var(--ink);color:var(--red-bright);font-size:13px;font-weight:600}
 .utility .shell{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:40px}
 .utility a{display:inline-flex;align-items:center;gap:7px;transition:color .18s}
 .utility a:hover{color:#fff}
@@ -251,10 +252,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .brand{display:flex;align-items:center;gap:11px;flex:none}
 .brand-mark{width:54px;height:54px;border-radius:50%;overflow:hidden;display:block;flex:none;background:transparent}
 .brand-mark img{width:100%;height:100%;object-fit:cover}
-.brand-name{font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:.01em;line-height:1;text-transform:uppercase;white-space:nowrap;color:var(--red)}
+.brand-name{font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:.01em;line-height:1;text-transform:uppercase;white-space:nowrap;color:var(--red);-webkit-text-stroke:.7px currentColor;paint-order:stroke fill}
 .brand-name span{margin-left:.28em}
-.brand-text{display:flex;flex-direction:column;gap:6px}
-.brand-tag{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;line-height:1}
+.brand-text{display:flex;flex-direction:column;align-items:center;gap:6px}
+.brand-tag{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.34em;margin-right:-.34em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;line-height:1}
 
 .nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
 .nav-links a{
@@ -330,7 +331,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero-inner{padding-top:clamp(48px,7vw,92px);padding-bottom:clamp(140px,16vw,190px);color:#fff;position:relative}
 .hero-copy{max-width:720px}
 .hero h1{margin-top:18px;font-size:clamp(32px,5.6vw,68px);font-weight:800;line-height:1.04;letter-spacing:-.035em}
-.hero h1 em{font-style:normal;color:#FF6A72;display:block}
+.hero h1 em{font-style:normal;color:var(--red-bright);display:block}
 .hero-lede{margin-top:20px;max-width:56ch;font-size:clamp(15px,1.4vw,18.5px);color:rgba(255,255,255,.78)}
 .hero-marks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
@@ -343,7 +344,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   font-family:var(--display);font-size:clamp(12.5px,1.1vw,13.5px);font-weight:600;color:rgba(255,255,255,.92);
 }
-.hero-mark svg{color:#FF8E8E;flex:none}
+.hero-mark svg{color:var(--red-bright);flex:none}
 .hero-mark a{display:inline-flex;align-items:center;gap:inherit;color:inherit}
 @media(max-width:680px){.hero-mark{border-radius:18px;line-height:1.4}}
 @media(max-width:680px){.hero-bg img{object-position:center 50%}}
@@ -644,7 +645,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .loc-body h3{font-size:clamp(15.5px,1.5vw,17px);font-weight:700}
 .loc-body span{font-size:13px;color:rgba(255,255,255,.72)}
 .loc-meta{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px;color:rgba(255,255,255,.85)}
-.loc-dot{width:6px;height:6px;border-radius:50%;background:#FF6A72;flex:none}
+.loc-dot{width:6px;height:6px;border-radius:50%;background:var(--red-bright);flex:none}
 @media(max-width:1024px){
   .loc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .loc-grid .loc-card:nth-child(6),.loc-grid .loc-card:nth-child(7){grid-column:span 1}
@@ -767,10 +768,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 .info-list{display:grid;gap:2px;margin-top:26px}
 .info-row{display:flex;gap:16px;align-items:flex-start;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.1)}
-.info-ico{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);color:#FF8E8E;display:grid;place-items:center;flex:none}
+.info-ico{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);color:var(--red-bright);display:grid;place-items:center;flex:none}
 .info-row .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:600}
 .info-row .v{font-family:var(--display);font-size:clamp(15px,1.4vw,16.5px);font-weight:600;color:#fff;line-height:1.45}
-.info-row .v a:hover{color:#FF8E8E}
+.info-row .v a:hover{color:var(--red-bright)}
 .info-row .v small{font-family:var(--body);font-size:14px;font-weight:400;color:rgba(255,255,255,.6)}
 .contact-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:24px}
 
@@ -807,7 +808,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .foot-col a:hover{color:#fff;padding-left:4px}
 .foot-contact li{display:flex;gap:11px;align-items:flex-start;line-height:1.55}
 .foot-contact li + li{margin-top:14px}
-.foot-contact svg{flex:none;margin-top:3px;color:#FF6A72}
+.foot-contact svg{flex:none;margin-top:3px;color:var(--red-bright)}
 .socials{display:flex;gap:9px;margin-top:20px}
 .socials a{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;transition:all .2s}
 .socials a:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-3px)}
