@@ -337,6 +337,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero h1 em{font-style:normal;color:var(--red-bright);display:block}
 .hero-lede{margin-top:20px;max-width:56ch;font-size:clamp(15px,1.4vw,18.5px);color:rgba(255,255,255,.78)}
 @media(max-width:520px){
+  .hero-inner{padding-top:20px}
   .hero h1{font-size:18px;line-height:1.12}
   .hero-lede{margin-top:12px;font-size:12px;line-height:1.6}
 }
