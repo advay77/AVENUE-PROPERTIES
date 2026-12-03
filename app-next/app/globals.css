@@ -131,7 +131,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);border-radius:2px;flex:none}
 .section--ink .eyebrow,.hero .eyebrow,.sell .eyebrow{color:var(--red-bright)}
 .section--ink .eyebrow::before,.hero .eyebrow::before,.sell .eyebrow::before{background:var(--red-bright)}
-.hero .eyebrow{font-weight:800;font-size:clamp(12px,1.15vw,14px)}
+.hero .eyebrow{font-weight:800;font-size:clamp(14px,1.35vw,17px)}
+@media(max-width:520px){.hero .eyebrow{font-size:14.5px;letter-spacing:.1em;gap:10px}.hero .eyebrow::before{width:20px}}
+@media(max-width:350px){.hero .eyebrow{font-size:13px;letter-spacing:.08em}}
 
 .btn{
   --btn-bg:var(--red); --btn-fg:#fff; --btn-bd:transparent;
@@ -338,8 +340,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero-lede{margin-top:20px;max-width:56ch;font-size:clamp(15px,1.4vw,18.5px);color:rgba(255,255,255,.78)}
 @media(max-width:520px){
   .hero-inner{padding-top:20px}
-  .hero h1{font-size:18px;line-height:1.12}
-  .hero-lede{margin-top:12px;font-size:12px;line-height:1.6}
+  .hero h1{font-size:16.5px;line-height:1.15}
+  .hero-lede{margin-top:12px;font-size:14px;line-height:1.6}
 }
 .hero-marks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
@@ -360,11 +362,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media(max-width:680px){.hero-mark{border-radius:18px;line-height:1.4}}
 @media(max-width:520px){
   .hero-actions{margin-top:18px;gap:8px}
-  .hero-actions .btn{padding:11px 12px;font-size:12px;gap:7px}
-  .hero-actions .btn svg{width:15px;height:15px}
+  .hero-actions .btn{padding:13px 12px;font-size:14px;gap:8px}
+  .hero-actions .btn svg{width:17px;height:17px}
   .hero-marks{margin-top:16px;gap:6px}
-  .hero-mark{padding:6px 11px 6px 9px;gap:6px;font-size:11px;border-radius:14px}
-  .hero-mark svg{width:13px;height:13px}
+  .hero-mark{padding:7px 12px 7px 10px;gap:7px;font-size:12.5px;border-radius:14px}
+  .hero-mark svg{width:15px;height:15px}
 }
 @media(max-width:680px){.hero-bg img{object-position:center 50%}}
 
