@@ -87,10 +87,10 @@ export default async function HomePage() {
             <div className="hero-actions">
               <WhatsAppCta
                 className="btn btn--primary btn--lg"
-                label="Browse to Sell, Purchase & Rent"
-                href={waLink("Hi Avenue Properties, I'm interested in selling / purchasing / renting a property. Please share details.", business)}
+                label="Browse to Buy, Sell & Rent Properties"
+                href={waLink("Hi Avenue Properties, I'm interested in buying / selling / renting a property. Please share details.", business)}
               >
-                <IconWa /> Browse to Sell, Purchase & Rent
+                <IconWa /> Browse to Buy, Sell & Rent Properties
               </WhatsAppCta>
               <a className="btn btn--outline-light btn--lg" href="#contact">
                 Schedule an NRI / Owner Consultation
