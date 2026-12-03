@@ -342,7 +342,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero-lede{margin-top:20px;max-width:56ch;font-size:clamp(15px,1.4vw,18.5px);color:rgba(255,255,255,.78)}
 @media(max-width:520px){
   .hero-inner{padding-top:20px}
-  .hero h1{font-size:min(16.5px,calc((100vw - 32px) / 19));line-height:1.15}
+  .hero h1{font-size:min(17px,calc((100vw - 32px) / 23.5));line-height:1.2}
   .hero-lede{text-align:justify;hyphens:none}
   .hero h1 em{display:inline}
   .hero-lede{margin-top:12px;font-size:14px;line-height:1.6}
