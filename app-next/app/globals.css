@@ -316,7 +316,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media(max-width:520px){
   .nav-cta .btn{padding:11px 15px;font-size:13px}
   .brand-name{font-size:16px}
-  .brand-tag{font-size:8.5px;letter-spacing:.3em}
+  .brand-tag{font-size:9.5px;font-weight:800;letter-spacing:.26em;margin-right:-.26em;-webkit-text-stroke:.35px currentColor;paint-order:stroke fill}
   .brand-text{gap:4px}
   .brand-mark{width:42px;height:42px}
 }
@@ -890,7 +890,7 @@ pre.code{
 @media(max-width:360px){
   .brand{gap:8px}
   .brand-name{font-size:14px}
-  .brand-tag{font-size:7.5px;letter-spacing:.26em;margin-right:-.26em}
+  .brand-tag{font-size:8.5px;letter-spacing:.2em;margin-right:-.2em}
   .brand-mark{width:36px;height:36px}
   .nav-cta .btn{padding:10px 12px}
 }
