@@ -29,7 +29,7 @@ export const DEFAULT_HERO = {
   heroTitle: "Your Trusted Real Estate Partner in Noida, Greater Noida & NCR —",
   heroAccent: "Built for Indian & Global Clients.",
   heroLede:
-    "Specializing in verified resale homes, seamless rentals, and end-to-end property management across Noida, Greater Noida and NCR. Trusted by homeowners, tenants, and NRI investors worldwide.",
+    "Verified resale homes, rentals and property management across Noida, Greater Noida & NCR. Trusted by homeowners, tenants and NRIs worldwide.",
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -59,7 +59,7 @@ export async function readSettings(): Promise<SiteSettings> {
 }
 
 // Old defaults: if they were saved unchanged from the admin panel, use the current defaults instead.
-const OLD_DEFAULTS: Partial<SiteSettings> = {
+const OLD_DEFAULTS: Partial<Record<keyof SiteSettings, string | string[]>> = {
   addressLine1: "Shop No. 27, Aims Golf Avenue 1",
   addressLine2: "Sector 75, Noida, Uttar Pradesh 201301",
   phoneDisplay: "+91 70119 66691",
@@ -67,13 +67,18 @@ const OLD_DEFAULTS: Partial<SiteSettings> = {
   whatsapp: "917011966691",
   heroTitle: "Your Trusted Real Estate Partner in Central Noida —",
   heroAccent: "Built for Local & Global Clients.",
-  heroLede:
+  heroLede: [
     "Specializing in verified resale homes, seamless rentals, and end-to-end property management in Sector 75, Noida. Trusted by homeowners, tenants, and NRI investors worldwide.",
+    "Specializing in verified resale homes, seamless rentals, and end-to-end property management across Noida, Greater Noida and NCR. Trusted by homeowners, tenants, and NRI investors worldwide.",
+  ],
 };
 
 function withDefaults(saved: Partial<SiteSettings> | null): SiteSettings {
   const s = { ...(saved || {}) };
-  for (const k of Object.keys(OLD_DEFAULTS) as (keyof typeof OLD_DEFAULTS)[]) if (s[k] === OLD_DEFAULTS[k]) delete s[k];
+  for (const k of Object.keys(OLD_DEFAULTS) as (keyof typeof OLD_DEFAULTS)[]) {
+    const old = OLD_DEFAULTS[k];
+    if (typeof s[k] === "string" && (Array.isArray(old) ? old.includes(s[k] as string) : s[k] === old)) delete s[k];
+  }
   return { ...DEFAULT_SETTINGS, ...s };
 }
 
