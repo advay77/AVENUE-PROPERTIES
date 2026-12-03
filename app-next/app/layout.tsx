@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s — Avenue Properties",
   },
   description:
-    "Avenue Properties is a real estate consultancy in Sector 75, Noida. Residential and commercial property buying, selling, renting and leasing, with valuation, documentation coordination and interior services.",
+    "Avenue Properties is a real estate consultancy serving Noida, Greater Noida and NCR. Residential and commercial property buying, selling, renting and leasing, with valuation, documentation coordination and interior services.",
   icons: { icon: "/logo.png", apple: "/logo.png" },
 };
 

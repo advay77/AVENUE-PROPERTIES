@@ -26,10 +26,10 @@ export type SiteSettings = {
 };
 
 export const DEFAULT_HERO = {
-  heroTitle: "Your Trusted Real Estate Partner in Central Noida —",
+  heroTitle: "Your Trusted Real Estate Partner in Noida, Greater Noida & NCR —",
   heroAccent: "Built for Local & Global Clients.",
   heroLede:
-    "Specializing in verified resale homes, seamless rentals, and end-to-end property management in Sector 75, Noida. Trusted by homeowners, tenants, and NRI investors worldwide.",
+    "Specializing in verified resale homes, seamless rentals, and end-to-end property management across Noida, Greater Noida and NCR. Trusted by homeowners, tenants, and NRI investors worldwide.",
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -65,6 +65,9 @@ const OLD_DEFAULTS: Partial<SiteSettings> = {
   phoneDisplay: "+91 70119 66691",
   phoneDial: "+917011966691",
   whatsapp: "917011966691",
+  heroTitle: "Your Trusted Real Estate Partner in Central Noida —",
+  heroLede:
+    "Specializing in verified resale homes, seamless rentals, and end-to-end property management in Sector 75, Noida. Trusted by homeowners, tenants, and NRI investors worldwide.",
 };
 
 function withDefaults(saved: Partial<SiteSettings> | null): SiteSettings {

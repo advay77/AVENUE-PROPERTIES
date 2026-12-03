@@ -191,7 +191,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                 </span>
               </Link>
               <p>
-                Your trusted real estate partner in Sector 75, Central Noida. Verified resale homes, seamless rentals,
+                Your trusted real estate partner in Noida, Greater Noida and NCR. Verified resale homes, seamless rentals,
                 commercial leasing and end-to-end NRI property management — for local and global clients.
               </p>
               <div className="socials">

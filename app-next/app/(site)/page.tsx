@@ -14,12 +14,12 @@ import { getProperties, getSettings, toBusiness } from "@/lib/data";
 export const revalidate = 1200;
 
 export const metadata: Metadata = {
-  title: { absolute: "Avenue Properties — Resale, Rentals & NRI Property Services in Sector 75, Noida" },
+  title: { absolute: "Avenue Properties — Resale, Rentals & NRI Property Services in Noida, Greater Noida & NCR" },
   description:
-    "Avenue Properties, Sector 75, Noida: verified resale homes, seamless rentals and end-to-end NRI property management. Trusted by homeowners, tenants and NRI investors worldwide.",
+    "Avenue Properties, serving Noida, Greater Noida and NCR: verified resale homes, seamless rentals and end-to-end NRI property management. Trusted by homeowners, tenants and NRI investors worldwide.",
   openGraph: {
-    title: "Avenue Properties — Your Trusted Real Estate Partner in Central Noida",
-    description: "Verified resale homes, seamless rentals and end-to-end property management in Sector 75, Noida — for local and global clients.",
+    title: "Avenue Properties — Your Trusted Real Estate Partner in Noida, Greater Noida & NCR",
+    description: "Verified resale homes, seamless rentals and end-to-end property management across Noida, Greater Noida and NCR — for local and global clients.",
     type: "website",
   },
 };
@@ -58,7 +58,7 @@ export default async function HomePage() {
         closes: "19:30",
       },
     ],
-    areaServed: ["Sector 75, Noida", "Central Noida", "Noida"],
+    areaServed: ["Noida", "Greater Noida", "Delhi NCR"],
   };
   if (google.live && google.rating != null && google.total != null) {
     agent.aggregateRating = {
@@ -76,7 +76,7 @@ export default async function HomePage() {
         </div>
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <span className="eyebrow">Sector 75 · Central Noida</span>
+            <span className="eyebrow">Noida · Greater Noida · NCR</span>
             <h1>
               {settings.heroTitle}
               <em>{settings.heroAccent}</em>
@@ -119,23 +119,23 @@ export default async function HomePage() {
         <div className="shell">
           <div className="why-layout">
             <div className="why-visual reveal">
-              <img loading="lazy" src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=72" alt="Residential societies in Sector 75, Noida" />
+              <img loading="lazy" src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=72" alt="Residential societies in Noida" />
               <div className="why-plate">
-                <strong>Based in Sector 75, Noida</strong>
+                <strong>Serving Noida, Greater Noida &amp; NCR</strong>
                 <span>On the ground for local buyers, landlords and NRI owners.</span>
               </div>
             </div>
             <div>
               <div className="sec-head reveal">
                 <span className="eyebrow">About us</span>
-                <h2>Rooted in Sector 75. Trusted Across the Globe.</h2>
+                <h2>Rooted in Noida. Trusted Across the Globe.</h2>
               </div>
               <div style={{ display: "grid", gap: 16, color: "var(--ink-soft)", lineHeight: 1.75, fontSize: 16 }} className="reveal">
-                <p>Navigating the Noida property market—especially from miles away—requires a partner who values transparency as much as you do. Based in the heart of Sector 75, Noida, Avenue Properties is a specialized real estate consulting firm focused on residential resale, corporate and family rentals, and dedicated NRI property services.</p>
+                <p>Navigating the Noida property market—especially from miles away—requires a partner who values transparency as much as you do. Serving Noida, Greater Noida and NCR, Avenue Properties is a specialized real estate consulting firm focused on residential resale, corporate and family rentals, and dedicated NRI property services.</p>
                 <p>Whether you are a local buyer looking for a ready-to-move-in resale apartment, a landlord seeking verified tenants, or an NRI managing your Noida asset from overseas, we handle every detail on the ground with complete accountability, clear communication, and zero guesswork.</p>
               </div>
               <div className="int-list" style={{ marginTop: 26 }}>
-                <Highlight icon="house" title="Resale & Rental Specialists" body="Deep inventory and fast turnarounds across Sector 75, 74, 76, 78, and Central Noida." />
+                <Highlight icon="house" title="Resale & Rental Specialists" body="Deep inventory and fast turnarounds across Noida, Greater Noida and NCR." />
                 <Highlight icon="globe" title="Dedicated NRI Desk" body="Complete remote property management, power-of-attorney coordination, and regular video updates." />
                 <Highlight icon="shield" title="100% Verified & Transparent" body="Strict tenant background checks, clear title verification, and honest market valuations." />
               </div>
@@ -154,7 +154,7 @@ export default async function HomePage() {
             <Value icon="house" title="Residential Resale Advisory" body="Buy or sell ready-to-move-in apartments with confidence. We provide accurate market valuations, curated society options, transparent price negotiation, and complete transfer/registry assistance." />
             <Value icon="key" title="Hassle-Free Rentals & Leasing" body="Connecting quality tenants with the right homes. For landlords, we manage property marketing, tenant police verification, rent agreements, and smooth move-in/move-out inspections." />
             <Value icon="globe" title="Dedicated NRI Property Management" body="Own property in Noida while living abroad? We act as your trusted eyes and ears on the ground—handling everything from finding reliable tenants and routine maintenance checks to resale execution and repatriation/tax coordination guidance." />
-            <Value icon="case" title="Commercial Leasing & Resale" body="High-visibility retail shops and office spaces in Sector 75 and surrounding commercial hubs like Spectrum Metro, tailored for steady rental yields and capital growth." />
+            <Value icon="case" title="Commercial Leasing & Resale" body="High-visibility retail shops and office spaces across Noida, Greater Noida and NCR, including hubs like Spectrum Metro, tailored for steady rental yields and capital growth." />
             <Value icon="file" title="Documentation, Legal & Loan Support" body="From builder NOCs, society transfer formalities, and registered lease deeds to home loan processing, our team ensures every piece of paperwork is compliant and stress-free." />
           </div>
         </div>
@@ -259,7 +259,7 @@ export default async function HomePage() {
                 <h2>Why Homeowners & NRIs Trust Avenue Properties</h2>
               </div>
               <div className="value-grid">
-                <Value icon="pin" title="Hyper-Local Sector 75 Advantage" body="Located right in Sector 75, we know every society’s maintenance standards, actual transaction rates, and rental demand inside out." />
+                <Value icon="pin" title="Hyper-Local Noida & NCR Advantage" body="On the ground across Noida, Greater Noida and NCR, we know every society’s maintenance standards, actual transaction rates, and rental demand inside out." />
                 <Value icon="shield" title="Strict Tenant Screening" body="We prioritize reliable, verified tenants so landlords—especially NRIs—enjoy peace of mind and timely rent." />
                 <Value icon="bulb" title="Zero Hidden Agendas" body="Direct, honest advice on whether to hold, rent out, or sell based on current Noida market trends." />
                 <Value icon="expand" title="Speed & Accountability" body="Fast closures backed by a strong network of active buyers, tenants, and legal professionals." />
