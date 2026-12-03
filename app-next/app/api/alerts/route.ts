@@ -1,4 +1,4 @@
-import { alertsConfigured, deliverAlert, deviceLabel, enquiryText, setAlertOverrides, visitText } from "@/lib/alerts";
+import { alertsConfigured, clickText, deliverAlert, deviceLabel, enquiryText, setAlertOverrides, visitText } from "@/lib/alerts";
 import { readSettings } from "@/lib/data";
 import { rateLimit } from "@/lib/store";
 import { recordLead, recordVisit } from "@/lib/tracking";
@@ -40,15 +40,18 @@ export async function POST(request: Request) {
     return deny(400);
   }
 
-  const kind = body.kind === "visit" || body.kind === "enquiry" ? body.kind : "";
+  const kind = body.kind === "visit" || body.kind === "enquiry" || body.kind === "click" ? body.kind : "";
   if (!kind) return deny(400);
 
   const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
   // Visits: 30 per 10 min per IP. Enquiries: 5 per 10 min per IP and 60 per hour site-wide.
+  // WhatsApp button taps: 5 per 10 min per IP and 100 per hour site-wide.
   const allowed =
     kind === "visit"
       ? await rateLimit("visit:" + ip, 30, 600)
-      : (await rateLimit("enq:" + ip, 5, 600)) && (await rateLimit("enq:all", 60, 3600));
+      : kind === "click"
+        ? (await rateLimit("click:" + ip, 5, 600)) && (await rateLimit("click:all", 100, 3600))
+        : (await rateLimit("enq:" + ip, 5, 600)) && (await rateLimit("enq:all", 60, 3600));
   if (!allowed) return deny(429);
 
   // Spam trap filled in: pretend success, save nothing.
@@ -60,7 +63,17 @@ export async function POST(request: Request) {
   let text: string;
   let wanted: boolean;
 
-  if (kind === "visit") {
+  if (kind === "click") {
+    text = clickText({
+      label: str(body.label, 80),
+      path,
+      city: decodeHeader(request.headers.get("x-vercel-ip-city")),
+      region: decodeHeader(request.headers.get("x-vercel-ip-country-region")),
+      country: decodeHeader(request.headers.get("x-vercel-ip-country")),
+      device: deviceLabel(request.headers.get("user-agent") || ""),
+    });
+    wanted = settings.enquiryAlerts;
+  } else if (kind === "visit") {
     const visit = {
       at: Date.now(),
       path,

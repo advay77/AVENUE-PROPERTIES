@@ -79,6 +79,20 @@ export function visitText(v: VisitInfo) {
     .join("\n");
 }
 
+export function clickText(v: { label: string; path: string; city: string; region: string; country: string; device: string }) {
+  const place = [v.city, v.region, v.country].filter(Boolean).join(", ");
+  return [
+    "Avenue Properties — hot lead! Someone tapped “" + (v.label || "WhatsApp") + "” and is opening WhatsApp to message you",
+    "Page: " + (v.path || "/"),
+    place ? "Location (approx.): " + place : "",
+    v.device ? "Device: " + v.device : "",
+    "Time: " + istNow() + " IST",
+    "Check your business WhatsApp for their message.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
 /** Rough, privacy-friendly device label from the user-agent string. */
 export function deviceLabel(ua: string) {
   if (!ua) return "";
