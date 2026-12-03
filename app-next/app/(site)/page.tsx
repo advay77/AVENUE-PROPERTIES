@@ -5,6 +5,7 @@ import { FeaturedGrid } from "@/components/FeaturedGrid";
 import { IconClock, IconHome, IconInfo, IconMail, IconPhone, IconPin, IconWa } from "@/components/icons";
 import { Reviews } from "@/components/Reviews";
 import { SearchConsole } from "@/components/SearchConsole";
+import { WhatsAppCta } from "@/components/WhatsAppCta";
 import { getGooglePlace } from "@/lib/google";
 import { categories, legacyHref, localities, mapsLink, sampleGoogleReviews, telLink, waLink } from "@/lib/site";
 import { getProperties, getSettings, toBusiness } from "@/lib/data";
@@ -84,9 +85,13 @@ export default async function HomePage() {
               {settings.heroLede}
             </p>
             <div className="hero-actions">
-              <Link className="btn btn--primary btn--lg" href="/buy">
-                Browse Resale & Rental Properties
-              </Link>
+              <WhatsAppCta
+                className="btn btn--primary btn--lg"
+                label="Browse to Sell, Purchase & Rent"
+                href={waLink("Hi Avenue Properties, I'm interested in selling / purchasing / renting a property. Please share details.", business)}
+              >
+                <IconWa /> Browse to Sell, Purchase & Rent
+              </WhatsAppCta>
               <a className="btn btn--outline-light btn--lg" href="#contact">
                 Schedule an NRI / Owner Consultation
               </a>
