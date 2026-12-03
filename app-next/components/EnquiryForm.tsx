@@ -190,7 +190,7 @@ export function EnquiryForm({
           <input id={ids.consent} name="consent" type="checkbox" required checked={fields.consent} onChange={(e) => setFields({ ...fields, consent: e.target.checked })} />
           <span>{consentText}</span>
         </label>
-        <div className="span-2" style={{ display: "flex", gap: 11, flexWrap: "wrap" }}>
+        <div className="span-2 f-actions">
           <button className={idPrefix === "d" ? "btn btn--primary btn--block" : "btn btn--primary btn--lg"} type="submit" disabled={sending}>
             {sending ? "Sending…" : submitLabel}
             {idPrefix === "f" || idPrefix === "h" ? <IconArrow /> : null}
