@@ -131,7 +131,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);border-radius:2px;flex:none}
 .section--ink .eyebrow,.hero .eyebrow,.sell .eyebrow{color:var(--red-bright)}
 .section--ink .eyebrow::before,.hero .eyebrow::before,.sell .eyebrow::before{background:var(--red-bright)}
-.hero .eyebrow{font-weight:800;font-size:clamp(12px,1.15vw,14px)}
+.hero .eyebrow{font-weight:800;font-size:clamp(14px,1.35vw,17px)}
+@media(max-width:520px){.hero .eyebrow{font-size:14.5px;letter-spacing:.1em;gap:10px}.hero .eyebrow::before{width:20px}}
+@media(max-width:350px){.hero .eyebrow{font-size:13px;letter-spacing:.08em}}
 
 .btn{
   --btn-bg:var(--red); --btn-fg:#fff; --btn-bd:transparent;
