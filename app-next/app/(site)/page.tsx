@@ -97,7 +97,7 @@ export default async function HomePage() {
             </div>
             <ul className="hero-marks">
               <li className="hero-mark">
-                <IconHome /> Resale & rentals
+                <IconHome /> Sale, Purchase & Rentals
               </li>
               <li className="hero-mark">
                 <a href={mapsLink()} target="_blank" rel="noopener">
@@ -169,7 +169,7 @@ export default async function HomePage() {
               {nri ? `Over ${nri.replace(/\+$/, "")}+ NRI families` : "NRI families"} trust Avenue Properties to protect, lease, and sell their assets in Noida without needing to fly back for every step.
             </p>
             <div className="sell-actions">
-              <a className="btn btn--wa btn--lg" href={waLink("Hi Avenue Properties, I am an NRI and would like to discuss my property in Noida.", business)} target="_blank" rel="noopener">
+              <a className="btn btn--primary btn--lg" href={waLink("Hi Avenue Properties, I am an NRI and would like to discuss my property in Noida.", business)} target="_blank" rel="noopener">
                 <IconWa size={17} /> Connect with Our NRI Desk on WhatsApp
               </a>
             </div>
